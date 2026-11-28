@@ -124,7 +124,7 @@ ll:
       # Set to true on boards with a sound amplifier and an attached speaker
       # (e.g. YardForce or Sabo, but NOT Universal); calls `soundctl sync` on startup.
       enabled: true
-      # Currently available sound languages: en, de, fr, nl, pl, sv.
+      # Currently available sound languages: en, da, de, fr, nl, no, pl, sv.
       config_file: "/opt/open_mower_ros/src/open_mower/params/sounds_en.yaml"
       #
       # HW v1 only
@@ -132,12 +132,12 @@ ll:
       language: "en"
 ```
 
-| Parameter     | Bedeutung                                                                                                                                                                                                                                       |
-| ------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `enabled`     | Schaltet das Soundsystem für diesen Mäher ein. `false` (der Standard) lässt das Low Level still und überspringt den Sync beim Start.                                                                                                            |
-| `config_file` | Die zu verwendende Definition, **nur v2**. Zeig sie auf die Datei der gewünschten Sprache (en, de, fr, nl, pl oder sv). Eine Kopie in `/data/sounds/` funktioniert auch (und übersteht ein Image-Update, solange dieses Overlay gemountet ist). |
-| `volume`      | `-1` behält die Lautstärke, die das Low Level gespeichert hat; `0`..`100` setzt sie bei jedem Start.                                                                                                                                            |
-| `language`    | Wird nur von **v1**-Hardware genutzt. Lass den Wert stehen; auf v2 entscheidet `config_file`.                                                                                                                                                   |
+| Parameter     | Bedeutung                                                                                                                                                                                                                                               |
+| ------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `enabled`     | Schaltet das Soundsystem für diesen Mäher ein. `false` (der Standard) lässt das Low Level still und überspringt den Sync beim Start.                                                                                                                    |
+| `config_file` | Die zu verwendende Definition, **nur v2**. Zeig sie auf die Datei der gewünschten Sprache (da, de, en, fr, nl, no, pl oder sv). Eine Kopie in `/data/sounds/` funktioniert auch (und übersteht ein Image-Update, solange dieses Overlay gemountet ist). |
+| `volume`      | `-1` behält die Lautstärke, die das Low Level gespeichert hat; `0`..`100` setzt sie bei jedem Start.                                                                                                                                                    |
+| `language`    | Wird nur von **v1**-Hardware genutzt. Lass den Wert stehen; auf v2 entscheidet `config_file`.                                                                                                                                                           |
 
 {{% alert title="Wo die Definitionen liegen" color="info" %}}
 Die mitgelieferten Definitionen liegen im Image unter
