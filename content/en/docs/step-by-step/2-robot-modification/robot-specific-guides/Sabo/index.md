@@ -112,6 +112,15 @@ Once turned on, it will take approximately 10 seconds before the LEDs and LCD st
 It's a good idea to place the mower into the docking station, so that the battery doesn't drain and can charge.
 {{% /alert %}}
 
+### Using the Cover UI
+
+The keys around the LCD are context driven:
+
+- **Up/Down** on the main screen change the volume (5 % steps, hold to repeat). A toast shows the level, and the low level stores it, so it survives a reboot.
+- **Menu** opens the menu (Settings / Battery / Inputs / About); **Back** closes it and returns to the main screen.
+- In **Settings**, Up/Down pick an entry and Left/Right change its value. The values are saved when you leave the screen.
+- All LEDs and buttons are described together with the hardware: [Meaning of the LEDs and buttons](https://github.com/xtech/hw-openmower-sabo#meaning-of-the-buttons).
+
 If everything seems healthy, proceed to the [Software Setup]({{< relref "/docs/step-by-step/3-software-setup" >}}).
 
 Otherwise, **stop here and ask for help on the Discord server**.

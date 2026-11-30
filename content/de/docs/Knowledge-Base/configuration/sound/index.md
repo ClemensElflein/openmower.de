@@ -121,9 +121,10 @@ ll:
       #
       # HW v2 only
       #
-      # Set to true on boards with a sound amplifier/speaker, will call `soundctl sync` on startup
+      # Set to true on boards with a sound amplifier and an attached speaker
+      # (e.g. YardForce or Sabo, but NOT Universal); calls `soundctl sync` on startup.
       enabled: true
-      # Currently available sound languages: en, de, fr, nl, pl, sv.
+      # Currently available sound languages: cs, da, de, en, es, fi, fr, it, lt, nl, no, pl, sv.
       config_file: "/opt/open_mower_ros/src/open_mower/params/sounds_en.yaml"
       #
       # HW v1 only
@@ -131,12 +132,19 @@ ll:
       language: "en"
 ```
 
-| Parameter     | Bedeutung                                                                                                                                                                                                                                       |
-| ------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `enabled`     | Schaltet das Soundsystem für diesen Mäher ein. `false` (der Standard) lässt das Low Level still und überspringt den Sync beim Start.                                                                                                            |
-| `config_file` | Die zu verwendende Definition, **nur v2**. Zeig sie auf die Datei der gewünschten Sprache (en, de, fr, nl, pl oder sv). Eine Kopie in `/data/sounds/` funktioniert auch (und übersteht ein Image-Update, solange dieses Overlay gemountet ist). |
-| `volume`      | `-1` behält die Lautstärke, die das Low Level gespeichert hat; `0`..`100` setzt sie bei jedem Start.                                                                                                                                            |
-| `language`    | Wird nur von **v1**-Hardware genutzt. Lass den Wert stehen; auf v2 entscheidet `config_file`.                                                                                                                                                   |
+| Parameter     | Bedeutung                                                                                                                                                                                                                                                                   |
+| ------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `enabled`     | Schaltet das Soundsystem für diesen Mäher ein. `false` (der Standard) lässt das Low Level still und überspringt den Sync beim Start.                                                                                                                                        |
+| `config_file` | Die zu verwendende Definition, **nur v2**. Zeig sie auf die Datei der gewünschten Sprache (cs, da, de, en, es, fi, fr, it, lt, nl, no, pl oder sv). Eine Kopie in `/data/sounds/` funktioniert auch (und übersteht ein Image-Update, solange dieses Overlay gemountet ist). |
+| `volume`      | `-1` behält die Lautstärke, die das Low Level gespeichert hat; `0`..`100` setzt sie bei jedem Start.                                                                                                                                                                        |
+| `language`    | Wird nur von **v1**-Hardware genutzt. Lass den Wert stehen; auf v2 entscheidet `config_file`.                                                                                                                                                                               |
+
+{{% alert title="Lautstärke am Mäher ändern" color="info" %}}
+Bei einem Sabo CoverUI, ändern **Up/Down** auf dem Hauptschirm die
+Master-Lautstärke. Das Low Level speichert den Wert, und mit `volume: -1` ist er es, der
+einen Neustart übersteht; ein konfigurierter Wert `0`..`100` überschreibt ihn bei jedem
+Start des High Level.
+{{% /alert %}}
 
 {{% alert title="Wo die Definitionen liegen" color="info" %}}
 Die mitgelieferten Definitionen liegen im Image unter

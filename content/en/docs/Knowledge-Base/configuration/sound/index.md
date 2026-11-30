@@ -118,9 +118,10 @@ ll:
       #
       # HW v2 only
       #
-      # Set to true on boards with a sound amplifier/speaker, will call `soundctl sync` on startup
+      # Set to true on boards with a sound amplifier and an attached speaker
+      # (e.g. YardForce or Sabo, but NOT Universal); calls `soundctl sync` on startup.
       enabled: true
-      # Currently available sound languages: en, de, fr, nl, pl, sv.
+      # Currently available sound languages: cs, da, de, en, es, fi, fr, it, lt, nl, no, pl, sv.
       config_file: "/opt/open_mower_ros/src/open_mower/params/sounds_en.yaml"
       #
       # HW v1 only
@@ -128,12 +129,18 @@ ll:
       language: "en"
 ```
 
-| Parameter     | Meaning                                                                                                                                                                                                                                     |
-| ------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `enabled`     | Turns the sound system on for this mower. `false` (the default) leaves the low level silent and skips the startup sync.                                                                                                                     |
-| `config_file` | The definition to use, **v2 only**. Point it at the file of the language you want - `en`, `de`, `fr`, `nl`, `pl` or `sv`. A copy you keep in `/data/sounds/` also works (and survives an image update, as long as that overlay is mounted). |
-| `volume`      | `-1` keeps the volume the low level has stored; `0`..`100` sets it on every start.                                                                                                                                                          |
-| `language`    | Only used by **v1** hardware. Leave it as it is; `config_file` decides on v2.                                                                                                                                                               |
+| Parameter     | Meaning                                                                                                                                                                                                                                                                               |
+| ------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `enabled`     | Turns the sound system on for this mower. `false` (the default) leaves the low level silent and skips the startup sync.                                                                                                                                                               |
+| `config_file` | The definition to use, **v2 only**. Point it at the file of the language you want - `cs`, `da`, `de`, `en`, `es`, `fi`, `fr`, `it`, `lt`, `nl`, `no`, `pl` or `sv`. A copy you keep in `/data/sounds/` also works (and survives an image update, as long as that overlay is mounted). |
+| `volume`      | `-1` keeps the volume the low level has stored; `0`..`100` sets it on every start.                                                                                                                                                                                                    |
+| `language`    | Only used by **v1** hardware. Leave it as it is; `config_file` decides on v2.                                                                                                                                                                                                         |
+
+{{% alert title="Changing the volume on the mower" color="info" %}}
+On a Sabo CoverUI, **Up/Down** on the main screen change the master
+volume. The low level stores that value, and with `volume: -1` it is what survives a
+restart; a configured `0`..`100` overrides it on every high-level start.
+{{% /alert %}}
 
 {{% alert title="Where the definitions live" color="info" %}}
 The shipped definitions are inside the image at
