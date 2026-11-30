@@ -136,6 +136,12 @@ ll:
 | `volume`      | `-1` keeps the volume the low level has stored; `0`..`100` sets it on every start.                                                                                                                                                                                                    |
 | `language`    | Only used by **v1** hardware. Leave it as it is; `config_file` decides on v2.                                                                                                                                                                                                         |
 
+{{% alert title="Changing the volume on the mower" color="info" %}}
+On a Sabo CoverUI, **Up/Down** on the main screen change the master
+volume. The low level stores that value, and with `volume: -1` it is what survives a
+restart; a configured `0`..`100` overrides it on every high-level start.
+{{% /alert %}}
+
 {{% alert title="Where the definitions live" color="info" %}}
 The shipped definitions are inside the image at
 `/opt/open_mower_ros/src/open_mower/params/`. Keep `config_file` pointing there unless
