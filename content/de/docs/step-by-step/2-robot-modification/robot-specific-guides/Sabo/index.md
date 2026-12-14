@@ -113,7 +113,7 @@ Die Tasten rund um das LCD sind kontextabhängig:
 - **Up/Down** ändern auf dem Hauptschirm die Lautstärke (5-%-Schritte, Halten wiederholt). Ein Toast zeigt den Wert, und das Low Level speichert ihn – er übersteht also einen Neustart.
 - **Menu** öffnet das Menü (Settings / Battery / Inputs / About); **Back** schließt es und kehrt zum Hauptschirm zurück.
 - Im Menüpunkt **Settings** wählen Up/Down einen Eintrag und Left/Right ändern den Wert. Gespeichert wird beim Verlassen des Screens.
-- Alle LEDs und Tasten sind bei der Hardware beschrieben: [Bedeutung der LEDs und Tasten](https://github.com/xtech/hw-openmower-sabo#meaning-of-the-buttons).
+- Die LEDs und Tasten sind unter [Sabo-Display]({{< relref "/docs/Knowledge-Base/operation/coverui/sabo" >}}) beschrieben.
 
 Wenn alles in Ordnung aussieht, mache mit der [Software-Einrichtung]({{< relref "/docs/step-by-step/3-software-setup" >}}) weiter.
 

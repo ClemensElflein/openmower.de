@@ -137,9 +137,12 @@ ll:
 | `language`    | Only used by **v1** hardware. Leave it as it is; `config_file` decides on v2.                                                                                                                                                                                                         |
 
 {{% alert title="Changing the volume on the mower" color="info" %}}
-On a Sabo CoverUI, **Up/Down** on the main screen change the master
-volume. The low level stores that value, and with `volume: -1` it is what survives a
-restart; a configured `0`..`100` overrides it on every high-level start.
+The volume keys of the panel change the master volume: **Up/Down** on the
+Sabo and the SA 800 Pro, **Mon/Tue** on the Classic 500 and **4H/6H** on the SA
+type panels (5 % steps). The low level stores that value, and with `volume: -1`
+it is what survives a restart; a configured `0`..`100` overrides it on every
+high-level start. The keys are listed under
+[Cover UI]({{< relref "/docs/Knowledge-Base/operation/coverui" >}}).
 {{% /alert %}}
 
 {{% alert title="Where the definitions live" color="info" %}}

@@ -140,10 +140,12 @@ ll:
 | `language`    | Wird nur von **v1**-Hardware genutzt. Lass den Wert stehen; auf v2 entscheidet `config_file`.                                                                                                                                                                               |
 
 {{% alert title="Lautstärke am Mäher ändern" color="info" %}}
-Bei einem Sabo CoverUI, ändern **Up/Down** auf dem Hauptschirm die
-Master-Lautstärke. Das Low Level speichert den Wert, und mit `volume: -1` ist er es, der
-einen Neustart übersteht; ein konfigurierter Wert `0`..`100` überschreibt ihn bei jedem
-Start des High Level.
+Die Lautstärketasten des Panels ändern die Master-Lautstärke: **Up/Down** beim
+Sabo und beim SA 800 Pro, **Mon/Tue** beim Classic 500 und **4H/6H** beim SA-Typ
+(5-%-Schritte). Das Low Level speichert den Wert, und mit `volume: -1` ist er es,
+der einen Neustart übersteht; ein konfigurierter Wert `0`..`100` überschreibt ihn
+bei jedem Start des High Level. Die Tasten stehen unter
+[Cover UI]({{< relref "/docs/Knowledge-Base/operation/coverui" >}}).
 {{% /alert %}}
 
 {{% alert title="Wo die Definitionen liegen" color="info" %}}
