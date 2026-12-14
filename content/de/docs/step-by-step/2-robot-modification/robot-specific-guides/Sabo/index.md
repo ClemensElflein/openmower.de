@@ -106,6 +106,15 @@ Nach dem Einschalten dauert es etwa zehn Sekunden, bis LEDs und LCD erste Lebens
 Stelle den Mäher am besten in die Ladestation, damit der Akku nicht leer wird und laden kann.
 {{% /alert %}}
 
+### Die CoverUI bedienen
+
+Die Tasten rund um das LCD sind kontextabhängig:
+
+- **Up/Down** ändern auf dem Hauptschirm die Lautstärke (5-%-Schritte, Halten wiederholt). Ein Toast zeigt den Wert, und das Low Level speichert ihn – er übersteht also einen Neustart.
+- **Menu** öffnet das Menü (Settings / Battery / Inputs / About); **Back** schließt es und kehrt zum Hauptschirm zurück.
+- Im Menüpunkt **Settings** wählen Up/Down einen Eintrag und Left/Right ändern den Wert. Gespeichert wird beim Verlassen des Screens.
+- Die LEDs und Tasten sind unter [Sabo-Display]({{< relref "/docs/Knowledge-Base/operation/coverui/sabo" >}}) beschrieben.
+
 Wenn alles in Ordnung aussieht, mache mit der [Software-Einrichtung]({{< relref "/docs/step-by-step/3-software-setup" >}}) weiter.
 
 Andernfalls **höre hier auf und bitte auf dem Discord-Server um Hilfe**.
