@@ -121,8 +121,8 @@ It can be the case that this value is ok but the rtk state is not yet &amp;ldquo
 &lt;p>The firmware logs the following error repeatedly and the status LED blinks red:&lt;/p>
 &lt;div class="highlight">&lt;pre tabindex="0" style="background-color:#f8f8f8;-moz-tab-size:4;-o-tab-size:4;tab-size:4;">&lt;code class="language-text" data-lang="text">&lt;span style="display:flex;">&lt;span>Robot firmware &amp;#39;&amp;lt;name&amp;gt;&amp;#39; invalid for this hardware...
 &lt;/span>&lt;/span>&lt;/code>&lt;/pre>&lt;/div>&lt;p>This means the &lt;code>board:&lt;/code> value in your &lt;code>mower_params.yaml&lt;/code> does not match the
-mainboard that is actually installed. The firmware rejects the name and keeps
-waiting for a valid one.&lt;/p>
+board variant that is actually installed. The firmware rejects the name and
+keeps waiting for a valid one.&lt;/p>
 &lt;h2 id="fix">Fix&lt;/h2>
 &lt;ul class="nav nav-tabs" id="tabs-0" role="tablist">
 &lt;li class="nav-item">
@@ -145,9 +145,9 @@ id="tabs-00-00" role="tabpanel" aria-labelled-by="tabs-00-00-tab">
 &lt;p>Open the ROS configuration (this opens &lt;code>mower_params.yaml&lt;/code>):&lt;/p>
 &lt;div class="highlight">&lt;pre tabindex="0" style="background-color:#f8f8f8;-moz-tab-size:4;-o-tab-size:4;tab-size:4;">&lt;code class="language-bash" data-lang="bash">&lt;span style="display:flex;">&lt;span>openmower configure ros
 &lt;/span>&lt;/span>&lt;/code>&lt;/pre>&lt;/div>&lt;br>
-&lt;p>Set the &lt;code>board:&lt;/code> value under &lt;code>ll:&lt;/code> field to the board type that matches your hardware:&lt;/p>
+&lt;p>Set the &lt;code>board:&lt;/code> value under &lt;code>ll:&lt;/code> to the variant that matches your hardware:&lt;/p>
 &lt;div class="highlight">&lt;pre tabindex="0" style="background-color:#f8f8f8;-moz-tab-size:4;-o-tab-size:4;tab-size:4;">&lt;code class="language-yaml" data-lang="yaml">&lt;span style="display:flex;">&lt;span>&lt;span style="color:#204a87;font-weight:bold">ll&lt;/span>&lt;span style="color:#000;font-weight:bold">:&lt;/span>&lt;span style="color:#f8f8f8;text-decoration:underline">
-&lt;/span>&lt;/span>&lt;/span>&lt;span style="display:flex;">&lt;span>&lt;span style="color:#f8f8f8;text-decoration:underline"> &lt;/span>&lt;span style="color:#204a87;font-weight:bold">board&lt;/span>&lt;span style="color:#000;font-weight:bold">:&lt;/span>&lt;span style="color:#f8f8f8;text-decoration:underline"> &lt;/span>&lt;span style="color:#4e9a06">&amp;#34;YardForce&amp;#34;&lt;/span>&lt;span style="color:#f8f8f8;text-decoration:underline">
+&lt;/span>&lt;/span>&lt;/span>&lt;span style="display:flex;">&lt;span>&lt;span style="color:#f8f8f8;text-decoration:underline"> &lt;/span>&lt;span style="color:#204a87;font-weight:bold">board&lt;/span>&lt;span style="color:#000;font-weight:bold">:&lt;/span>&lt;span style="color:#f8f8f8;text-decoration:underline"> &lt;/span>&lt;span style="color:#4e9a06">&amp;#34;Worx&amp;#34;&lt;/span>&lt;span style="color:#f8f8f8;text-decoration:underline">
 &lt;/span>&lt;/span>&lt;/span>&lt;/code>&lt;/pre>&lt;/div>&lt;br>
 &lt;p>After saving, OpenMower restarts automatically and should boot with a green
 status LED.&lt;/p>
@@ -170,23 +170,46 @@ the change via:&lt;/p>
 for the full custom-build reference.&lt;/p>
 &lt;/div>
 &lt;/div>
-&lt;h2 id="valid-board-types">Valid board types&lt;/h2>
+&lt;h2 id="detected-automatically---no-setting-needed">Detected automatically - no setting needed&lt;/h2>
+&lt;p>These board variants are recognised at boot from the hardware itself, &lt;code>board:&lt;/code> is
+ignored for them:&lt;/p>
 &lt;table>
 &lt;thead>
 &lt;tr>
-&lt;th>Board type&lt;/th>
-&lt;th>Hardware&lt;/th>
+&lt;th>Board Variant&lt;/th>
+&lt;th>Detected by&lt;/th>
 &lt;/tr>
 &lt;/thead>
 &lt;tbody>
 &lt;tr>
+&lt;td>&lt;code>Sabo&lt;/code>&lt;/td>
+&lt;td>EEPROM on the carrier board&lt;/td>
+&lt;/tr>
+&lt;tr>
+&lt;td>&lt;code>xBot&lt;/code>&lt;/td>
+&lt;td>EEPROM on the carrier board&lt;/td>
+&lt;/tr>
+&lt;tr>
 &lt;td>&lt;code>YardForce&lt;/code>&lt;/td>
-&lt;td>Regular YardForce board&lt;/td>
+&lt;td>EEPROM as well as mower ESC on UARTD2 answers without the YFR4 protocol&lt;/td>
 &lt;/tr>
 &lt;tr>
 &lt;td>&lt;code>YardForce-V4&lt;/code>&lt;/td>
-&lt;td>YardForce board with YFR4-xESC (old Rev.4 mow motor)&lt;/td>
+&lt;td>EEPROM as well as mower ESC on UARTD2 answers with the YFR4 protocol&lt;/td>
 &lt;/tr>
+&lt;/tbody>
+&lt;/table>
+&lt;h2 id="boards-that-need-the-value">Boards that need the value&lt;/h2>
+&lt;p>For these boards the firmware waits until a matching name arrives, and that is
+where the &lt;code>Robot firmware ... invalid for this hardware&lt;/code> error comes from:&lt;/p>
+&lt;table>
+&lt;thead>
+&lt;tr>
+&lt;th>Board Variant&lt;/th>
+&lt;th>Hardware&lt;/th>
+&lt;/tr>
+&lt;/thead>
+&lt;tbody>
 &lt;tr>
 &lt;td>&lt;code>Universal-5S&lt;/code>&lt;/td>
 &lt;td>Universal board with 5S battery&lt;/td>
@@ -214,6 +237,9 @@ for the full custom-build reference.&lt;/p>
 &lt;/tbody>
 &lt;/table>
 &lt;p>The value must match exactly (including capitalization).&lt;/p>
+&lt;p>The value is the board variant, not strictly the board: &lt;code>Universal-5S&lt;/code>/&lt;code>7S&lt;/code>/&lt;code>8S&lt;/code>
+are the same Universal board with a different battery, &lt;code>Worx&lt;/code>, &lt;code>Lyfco-E1600&lt;/code> and
+&lt;code>Husq310MKII&lt;/code> are the same board with a different case and UI.&lt;/p>
 &lt;p>The default template with all valid values lives in the OpenMowerOS repository:
 &lt;a href="https://github.com/ClemensElflein/OpenMowerOS/blob/main/stage-openmower/40-openmower/files/home/openmower/params/mower_params.yaml" target="_blank" rel="noopener">mower_params.yaml&lt;/a>
 .&lt;/p></description></item></channel></rss>

@@ -1,9 +1,9 @@
 <rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom"><channel><title>OpenMower — Open-Source-Mähroboter mit RTK-GPS – troubleshooting</title><link>https://openmower.de/latest/de/tags/troubleshooting/</link><description>Recent content in troubleshooting on OpenMower — Open-Source-Mähroboter mit RTK-GPS</description><generator>Hugo -- gohugo.io</generator><language>de</language><atom:link href="https://openmower.de/latest/de/tags/troubleshooting/index.xml" rel="self" type="application/rss+xml"/><item><title>Docs: Fehlerbehebung: Ungültige Roboter-Firmware</title><link>https://openmower.de/latest/de/docs/troubleshooting/robot-firmware/</link><pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate><guid>https://openmower.de/latest/de/docs/troubleshooting/robot-firmware/</guid><description>
 &lt;p>Die Firmware gibt wiederholt folgenden Fehler aus und die Status-LED blinkt rot:&lt;/p>
 &lt;div class="highlight">&lt;pre tabindex="0" style="background-color:#f8f8f8;-moz-tab-size:4;-o-tab-size:4;tab-size:4;">&lt;code class="language-text" data-lang="text">&lt;span style="display:flex;">&lt;span>Robot firmware &amp;#39;&amp;lt;name&amp;gt;&amp;#39; invalid for this hardware...
-&lt;/span>&lt;/span>&lt;/code>&lt;/pre>&lt;/div>&lt;p>Das bedeutet, dass der Wert von &lt;code>board:&lt;/code> in deiner &lt;code>mower_params.yaml&lt;/code> nicht zum
-tatsächlich eingebauten Mainboard passt. Die Firmware lehnt den Namen ab und wartet
-weiter auf einen gültigen Wert.&lt;/p>
+&lt;/span>&lt;/span>&lt;/code>&lt;/pre>&lt;/div>&lt;p>Das bedeutet, dass der Wert von &lt;code>board:&lt;/code> in deiner &lt;code>mower_params.yaml&lt;/code> nicht zur
+tatsächlich eingebauten Board-Variante passt. Die Firmware lehnt den Namen ab und
+wartet weiter auf einen gültigen Wert.&lt;/p>
 &lt;h2 id="lösung">Lösung&lt;/h2>
 &lt;ul class="nav nav-tabs" id="tabs-0" role="tablist">
 &lt;li class="nav-item">
@@ -26,9 +26,9 @@ id="tabs-00-00" role="tabpanel" aria-labelled-by="tabs-00-00-tab">
 &lt;p>Öffne die ROS-Konfiguration. Dadurch wird &lt;code>mower_params.yaml&lt;/code> geöffnet:&lt;/p>
 &lt;div class="highlight">&lt;pre tabindex="0" style="background-color:#f8f8f8;-moz-tab-size:4;-o-tab-size:4;tab-size:4;">&lt;code class="language-bash" data-lang="bash">&lt;span style="display:flex;">&lt;span>openmower configure ros
 &lt;/span>&lt;/span>&lt;/code>&lt;/pre>&lt;/div>&lt;br>
-&lt;p>Trage unter &lt;code>ll:&lt;/code> bei &lt;code>board:&lt;/code> den Platinentyp ein, der zu deiner Hardware passt:&lt;/p>
+&lt;p>Trage unter &lt;code>ll:&lt;/code> bei &lt;code>board:&lt;/code> die Variante ein, die zu deiner Hardware passt:&lt;/p>
 &lt;div class="highlight">&lt;pre tabindex="0" style="background-color:#f8f8f8;-moz-tab-size:4;-o-tab-size:4;tab-size:4;">&lt;code class="language-yaml" data-lang="yaml">&lt;span style="display:flex;">&lt;span>&lt;span style="color:#204a87;font-weight:bold">ll&lt;/span>&lt;span style="color:#000;font-weight:bold">:&lt;/span>&lt;span style="color:#f8f8f8;text-decoration:underline">
-&lt;/span>&lt;/span>&lt;/span>&lt;span style="display:flex;">&lt;span>&lt;span style="color:#f8f8f8;text-decoration:underline"> &lt;/span>&lt;span style="color:#204a87;font-weight:bold">board&lt;/span>&lt;span style="color:#000;font-weight:bold">:&lt;/span>&lt;span style="color:#f8f8f8;text-decoration:underline"> &lt;/span>&lt;span style="color:#4e9a06">&amp;#34;YardForce&amp;#34;&lt;/span>&lt;span style="color:#f8f8f8;text-decoration:underline">
+&lt;/span>&lt;/span>&lt;/span>&lt;span style="display:flex;">&lt;span>&lt;span style="color:#f8f8f8;text-decoration:underline"> &lt;/span>&lt;span style="color:#204a87;font-weight:bold">board&lt;/span>&lt;span style="color:#000;font-weight:bold">:&lt;/span>&lt;span style="color:#f8f8f8;text-decoration:underline"> &lt;/span>&lt;span style="color:#4e9a06">&amp;#34;Worx&amp;#34;&lt;/span>&lt;span style="color:#f8f8f8;text-decoration:underline">
 &lt;/span>&lt;/span>&lt;/span>&lt;/code>&lt;/pre>&lt;/div>&lt;br>
 &lt;p>Nach dem Speichern startet OpenMower automatisch neu. Die Status-LED sollte
 anschließend grün leuchten.&lt;/p>
@@ -51,23 +51,46 @@ neu gestartet. Übernimm die Änderung deshalb mit:&lt;/p>
 .&lt;/p>
 &lt;/div>
 &lt;/div>
-&lt;h2 id="gültige-platinentypen">Gültige Platinentypen&lt;/h2>
+&lt;h2 id="automatisch-erkannt---keine-einstellung-nötig">Automatisch erkannt - keine Einstellung nötig&lt;/h2>
+&lt;p>Diese Boardvarianten erkennt die Firmware beim Start an der Hardware selbst,
+&lt;code>board:&lt;/code> wird dafür ignoriert:&lt;/p>
 &lt;table>
 &lt;thead>
 &lt;tr>
-&lt;th>Platinentyp&lt;/th>
-&lt;th>Hardware&lt;/th>
+&lt;th>Boardvariante&lt;/th>
+&lt;th>Erkannt über&lt;/th>
 &lt;/tr>
 &lt;/thead>
 &lt;tbody>
 &lt;tr>
+&lt;td>&lt;code>Sabo&lt;/code>&lt;/td>
+&lt;td>EEPROM auf der Trägerplatine&lt;/td>
+&lt;/tr>
+&lt;tr>
+&lt;td>&lt;code>xBot&lt;/code>&lt;/td>
+&lt;td>EEPROM auf der Trägerplatine&lt;/td>
+&lt;/tr>
+&lt;tr>
 &lt;td>&lt;code>YardForce&lt;/code>&lt;/td>
-&lt;td>Standard-YardForce-Platine&lt;/td>
+&lt;td>EEPROM sowie Mähmotor-ESC auf UARTD2 antwortet ohne YFR4-Protokoll&lt;/td>
 &lt;/tr>
 &lt;tr>
 &lt;td>&lt;code>YardForce-V4&lt;/code>&lt;/td>
-&lt;td>YardForce-Platine mit YFR4-xESC (alter Rev.4-Mähmotor)&lt;/td>
+&lt;td>EEPROM sowie Mähmotor-ESC auf UARTD2 antwortet mit YFR4-Protokoll&lt;/td>
 &lt;/tr>
+&lt;/tbody>
+&lt;/table>
+&lt;h2 id="diese-boards-brauchen-den-wert">Diese Boards brauchen den Wert&lt;/h2>
+&lt;p>Bei diesen Boards wartet die Firmware, bis ein passender Name ankommt - daher
+kommt der Fehler „Robot firmware &amp;hellip; invalid for this hardware“:&lt;/p>
+&lt;table>
+&lt;thead>
+&lt;tr>
+&lt;th>Boardvariante&lt;/th>
+&lt;th>Hardware&lt;/th>
+&lt;/tr>
+&lt;/thead>
+&lt;tbody>
 &lt;tr>
 &lt;td>&lt;code>Universal-5S&lt;/code>&lt;/td>
 &lt;td>Universal-Board mit 5S-Akku&lt;/td>
@@ -95,6 +118,9 @@ neu gestartet. Übernimm die Änderung deshalb mit:&lt;/p>
 &lt;/tbody>
 &lt;/table>
 &lt;p>Der Wert muss exakt übereinstimmen, einschließlich Groß- und Kleinschreibung.&lt;/p>
+&lt;p>Der Wert ist die Boardvariante, nicht zwingend die Platine: &lt;code>Universal-5S&lt;/code>/&lt;code>7S&lt;/code>/&lt;code>8S&lt;/code>
+sind dasselbe Universal-Board mit einem anderen Akku, &lt;code>Worx&lt;/code>, &lt;code>Lyfco-E1600&lt;/code> und
+&lt;code>Husq310MKII&lt;/code> dasselbe Board mit anderem Gehäuse und anderer UI.&lt;/p>
 &lt;p>Die Standardvorlage mit allen gültigen Werten findest du im OpenMowerOS-Repository:
 &lt;a href="https://github.com/ClemensElflein/OpenMowerOS/blob/main/stage-openmower/40-openmower/files/home/openmower/params/mower_params.yaml" target="_blank" rel="noopener">mower_params.yaml&lt;/a>
 .&lt;/p></description></item></channel></rss>

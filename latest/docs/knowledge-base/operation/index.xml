@@ -173,4 +173,67 @@ alt="OpenMower Gamepad Controls (image licensed from shutterstock.com)"/> &lt;fi
 &lt;h2 id="the-map">The Map&lt;/h2>
 &lt;p>The most important information for the Open Mower is its map. The map tells the robot in which areas the robot is allowed to drive &lt;strong>(= Navigation Area)&lt;/strong>, which areas need to be mowed &lt;strong>(= Mowing Area)&lt;/strong> and where the docking station is located. Using this information, the robot is able to do its work automatically.&lt;/p>
 &lt;p>Each area consists of &lt;strong>one outline&lt;/strong> and &lt;strong>multiple obstacles&lt;/strong>. The mower is allowed to drive inside the outline of all areas, except for the obstacles. This way you can exclude some parts of your lawn and prevent the mower from entering them.&lt;/p>
-&lt;p>The map is stored in the &lt;code>map.json&lt;/code> file that is located on the mower at &lt;code>/home/openmower/ros_home&lt;/code>&lt;/p></description></item></channel></rss>
+&lt;p>The map is stored in the &lt;code>map.json&lt;/code> file that is located on the mower at &lt;code>/home/openmower/ros_home&lt;/code>&lt;/p></description></item><item><title>Docs: Cover UI</title><link>https://openmower.de/latest/docs/knowledge-base/operation/coverui/</link><pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate><guid>https://openmower.de/latest/docs/knowledge-base/operation/coverui/</guid><description>
+&lt;p>The &lt;strong>Cover UI&lt;/strong> is the panel on the mower&amp;rsquo;s hood: the YardForce panels show their state with a row
+of LEDs, the SA 800 Pro and the Sabo have a small LCD. The low level drives it, so a state always
+looks the same - no matter whether the panel runs the stock YardForce firmware or the
+&lt;a href="https://github.com/ClemensElflein/CoverUI/blob/main/Firmware/CoverUI/YardForce/README.md" target="_blank" rel="noopener">OpenMower panel firmware&lt;/a>
+.&lt;/p>
+&lt;h2 id="which-panel-do-i-have">Which panel do I have?&lt;/h2>
+&lt;table>
+&lt;thead>
+&lt;tr>
+&lt;th>Mower&lt;/th>
+&lt;th>Panel&lt;/th>
+&lt;th>Reference&lt;/th>
+&lt;/tr>
+&lt;/thead>
+&lt;tbody>
+&lt;tr>
+&lt;td>YardForce Classic 500 / 500B&lt;/td>
+&lt;td>Calendar panel, &lt;code>Mon&lt;/code>–&lt;code>Sun&lt;/code> keys&lt;/td>
+&lt;td>&lt;a href="https://openmower.de/latest/latest/docs/knowledge-base/operation/coverui/classic-500/">Classic 500 / 500B&lt;/a>
+&lt;/td>
+&lt;/tr>
+&lt;tr>
+&lt;td>YardForce SA/SC type&lt;/td>
+&lt;td>&lt;code>4H&lt;/code> / &lt;code>6H&lt;/code> / &lt;code>8H&lt;/code> / &lt;code>10H&lt;/code> keys&lt;/td>
+&lt;td>&lt;a href="https://openmower.de/latest/latest/docs/knowledge-base/operation/coverui/sa/">SA / SC type&lt;/a>
+&lt;/td>
+&lt;/tr>
+&lt;tr>
+&lt;td>YardForce SA 800 Pro&lt;/td>
+&lt;td>Keys around the LCD&lt;/td>
+&lt;td>&lt;a href="https://openmower.de/latest/latest/docs/knowledge-base/operation/coverui/sa800pro/">SA 800 Pro&lt;/a>
+&lt;/td>
+&lt;/tr>
+&lt;tr>
+&lt;td>Sabo MOWiT 500F, John Deere Tango E5&lt;/td>
+&lt;td>Keys and LEDs around the LCD&lt;/td>
+&lt;td>&lt;a href="https://openmower.de/latest/latest/docs/knowledge-base/operation/coverui/sabo/">Sabo&lt;/a>
+&lt;/td>
+&lt;/tr>
+&lt;/tbody>
+&lt;/table>
+&lt;h2 id="panel-firmware">Panel firmware&lt;/h2>
+&lt;p>A stock YardForce panel either carries the OpenMower panel firmware from the
+&lt;a href="https://github.com/ClemensElflein/CoverUI/blob/main/Firmware/CoverUI/YardForce/README.md" target="_blank" rel="noopener">CoverUI repository&lt;/a>
+or the original YardForce firmware. The low level recognises the panel family on its own, so
+nothing has to be configured: from OpenMower firmware 1.6 on, stock panels are supported as well.
+The SA 800 Pro needs the OpenMower panel firmware.&lt;/p>
+&lt;div class="alert alert-info" role="alert">
+&lt;h4 class="alert-heading">Volume&lt;/h4>
+The panel&amp;rsquo;s volume keys step the master volume in 5 % steps: &lt;code>Mon&lt;/code> / &lt;code>Tue&lt;/code> on the Classic 500,
+&lt;code>4H&lt;/code> / &lt;code>6H&lt;/code> on the SA type and Up / Down on the SA 800 Pro and on the Sabo. The value the low level
+stores survives a reboot - see &lt;a href="https://openmower.de/latest/latest/docs/knowledge-base/configuration/sound/">Sound&lt;/a>
+.
+&lt;/div>
+&lt;h2 id="switches-and-emergency-inputs">Switches and emergency inputs&lt;/h2>
+&lt;p>The buttons of the panel are plain inputs and are configured in &lt;code>inputs.yaml&lt;/code>; the shipped profiles
+in the &lt;a href="https://github.com/ClemensElflein/open_mower_ros/tree/main/src/open_mower/params/hardware_specific" target="_blank" rel="noopener">ROS repository&lt;/a>
+already map the keys of each panel. On a stock panel the &lt;code>Play&lt;/code> and &lt;code>Home&lt;/code> keys are wired straight to
+the carrier board (GPIO8/9, carrier board v1.2.0 and later) and never appear in the UART key frames;
+on an OpenMower firmware panel they come over the panel&amp;rsquo;s serial line. Both end up in the same
+actions. How to add or change inputs is described under
+&lt;a href="https://openmower.de/latest/latest/docs/knowledge-base/configuration/configure-gpio-inputs/">Configuring GPIO Inputs&lt;/a>
+.&lt;/p></description></item></channel></rss>

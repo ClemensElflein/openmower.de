@@ -1,4 +1,7 @@
-<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom"><channel><title>OpenMower — Open-Source-Mähroboter mit RTK-GPS – Modellspezifische Anleitungen</title><link>https://openmower.de/latest/de/docs/step-by-step/2-robot-modification/robot-specific-guides/</link><description>Recent content in Modellspezifische Anleitungen on OpenMower — Open-Source-Mähroboter mit RTK-GPS</description><generator>Hugo -- gohugo.io</generator><language>de</language><atom:link href="https://openmower.de/latest/de/docs/step-by-step/2-robot-modification/robot-specific-guides/index.xml" rel="self" type="application/rss+xml"/><item><title>Docs: YardForce</title><link>https://openmower.de/latest/de/docs/step-by-step/2-robot-modification/robot-specific-guides/yardforce/</link><pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate><guid>https://openmower.de/latest/de/docs/step-by-step/2-robot-modification/robot-specific-guides/yardforce/</guid><description/></item><item><title>Docs: SABO / John Deere</title><link>https://openmower.de/latest/de/docs/step-by-step/2-robot-modification/robot-specific-guides/sabo/</link><pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate><guid>https://openmower.de/latest/de/docs/step-by-step/2-robot-modification/robot-specific-guides/sabo/</guid><description>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom"><channel><title>OpenMower — Open-Source-Mähroboter mit RTK-GPS – Modellspezifische Anleitungen</title><link>https://openmower.de/latest/de/docs/step-by-step/2-robot-modification/robot-specific-guides/</link><description>Recent content in Modellspezifische Anleitungen on OpenMower — Open-Source-Mähroboter mit RTK-GPS</description><generator>Hugo -- gohugo.io</generator><language>de</language><atom:link href="https://openmower.de/latest/de/docs/step-by-step/2-robot-modification/robot-specific-guides/index.xml" rel="self" type="application/rss+xml"/><item><title>Docs: YardForce</title><link>https://openmower.de/latest/de/docs/step-by-step/2-robot-modification/robot-specific-guides/yardforce/</link><pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate><guid>https://openmower.de/latest/de/docs/step-by-step/2-robot-modification/robot-specific-guides/yardforce/</guid><description>
+&lt;p>Was die LEDs und Tasten am Panel des Mähers bedeuten, steht unter
+&lt;a href="https://openmower.de/latest/latest/de/docs/knowledge-base/operation/coverui/">Cover UI&lt;/a>
+.&lt;/p></description></item><item><title>Docs: SABO / John Deere</title><link>https://openmower.de/latest/de/docs/step-by-step/2-robot-modification/robot-specific-guides/sabo/</link><pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate><guid>https://openmower.de/latest/de/docs/step-by-step/2-robot-modification/robot-specific-guides/sabo/</guid><description>
 &lt;h2 id="voraussetzungen">Voraussetzungen&lt;/h2>
 &lt;h3 id="benötigte-teile">Benötigte Teile&lt;/h3>
 &lt;ul>
@@ -225,6 +228,15 @@ title="2 Innen großzügig abdichten">
 &lt;h4 class="alert-heading">Hinweis&lt;/h4>
 Stelle den Mäher am besten in die Ladestation, damit der Akku nicht leer wird und laden kann.
 &lt;/div>
+&lt;h3 id="die-coverui-bedienen">Die CoverUI bedienen&lt;/h3>
+&lt;p>Die Tasten rund um das LCD sind kontextabhängig:&lt;/p>
+&lt;ul>
+&lt;li>&lt;strong>Up/Down&lt;/strong> ändern auf dem Hauptschirm die Lautstärke (5-%-Schritte, Halten wiederholt). Ein Toast zeigt den Wert, und das Low Level speichert ihn – er übersteht also einen Neustart.&lt;/li>
+&lt;li>&lt;strong>Menu&lt;/strong> öffnet das Menü (Settings / Battery / Inputs / About); &lt;strong>Back&lt;/strong> schließt es und kehrt zum Hauptschirm zurück.&lt;/li>
+&lt;li>Im Menüpunkt &lt;strong>Settings&lt;/strong> wählen Up/Down einen Eintrag und Left/Right ändern den Wert. Gespeichert wird beim Verlassen des Screens.&lt;/li>
+&lt;li>Die LEDs und Tasten sind unter &lt;a href="https://openmower.de/latest/latest/de/docs/knowledge-base/operation/coverui/sabo/">Sabo-Display&lt;/a>
+beschrieben.&lt;/li>
+&lt;/ul>
 &lt;p>Wenn alles in Ordnung aussieht, mache mit der &lt;a href="https://openmower.de/latest/latest/de/docs/step-by-step/3-software-setup/">Software-Einrichtung&lt;/a>
 weiter.&lt;/p>
 &lt;p>Andernfalls &lt;strong>höre hier auf und bitte auf dem Discord-Server um Hilfe&lt;/strong>.&lt;/p></description></item></channel></rss>

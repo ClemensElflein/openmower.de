@@ -1676,6 +1676,15 @@ title="2 Seal rule more is better at inside">
 &lt;h4 class="alert-heading">Info&lt;/h4>
 It&amp;rsquo;s a good idea to place the mower into the docking station, so that the battery doesn&amp;rsquo;t drain and can charge.
 &lt;/div>
+&lt;h3 id="using-the-cover-ui">Using the Cover UI&lt;/h3>
+&lt;p>The keys around the LCD are context driven:&lt;/p>
+&lt;ul>
+&lt;li>&lt;strong>Up/Down&lt;/strong> on the main screen change the volume (5 % steps, hold to repeat). A toast shows the level, and the low level stores it, so it survives a reboot.&lt;/li>
+&lt;li>&lt;strong>Menu&lt;/strong> opens the menu (Settings / Battery / Inputs / About); &lt;strong>Back&lt;/strong> closes it and returns to the main screen.&lt;/li>
+&lt;li>In &lt;strong>Settings&lt;/strong>, Up/Down pick an entry and Left/Right change its value. The values are saved when you leave the screen.&lt;/li>
+&lt;li>The LEDs and buttons are described under &lt;a href="https://openmower.de/latest/latest/docs/knowledge-base/operation/coverui/sabo/">Sabo display&lt;/a>
+.&lt;/li>
+&lt;/ul>
 &lt;p>If everything seems healthy, proceed to the &lt;a href="https://openmower.de/latest/latest/docs/step-by-step/3-software-setup/">Software Setup&lt;/a>
 .&lt;/p>
 &lt;p>Otherwise, &lt;strong>stop here and ask for help on the Discord server&lt;/strong>.&lt;/p></description></item><item><title>Docs: Step 2.2: Prepare the SD Card</title><link>https://openmower.de/latest/docs/step-by-step/2-robot-modification/prepare-the-parts/prepare-sd-card/</link><pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate><guid>https://openmower.de/latest/docs/step-by-step/2-robot-modification/prepare-the-parts/prepare-sd-card/</guid><description>
@@ -4349,9 +4358,10 @@ definition reaches the mower without any manual step.&lt;/li>
 &lt;/span>&lt;/span>&lt;/span>&lt;span style="display:flex;">&lt;span>&lt;span style="color:#f8f8f8;text-decoration:underline"> &lt;/span>&lt;span style="color:#8f5902;font-style:italic">#&lt;/span>&lt;span style="color:#f8f8f8;text-decoration:underline">
 &lt;/span>&lt;/span>&lt;/span>&lt;span style="display:flex;">&lt;span>&lt;span style="color:#f8f8f8;text-decoration:underline"> &lt;/span>&lt;span style="color:#8f5902;font-style:italic"># HW v2 only&lt;/span>&lt;span style="color:#f8f8f8;text-decoration:underline">
 &lt;/span>&lt;/span>&lt;/span>&lt;span style="display:flex;">&lt;span>&lt;span style="color:#f8f8f8;text-decoration:underline"> &lt;/span>&lt;span style="color:#8f5902;font-style:italic">#&lt;/span>&lt;span style="color:#f8f8f8;text-decoration:underline">
-&lt;/span>&lt;/span>&lt;/span>&lt;span style="display:flex;">&lt;span>&lt;span style="color:#f8f8f8;text-decoration:underline"> &lt;/span>&lt;span style="color:#8f5902;font-style:italic"># Set to true on boards with a sound amplifier/speaker, will call `soundctl sync` on startup&lt;/span>&lt;span style="color:#f8f8f8;text-decoration:underline">
+&lt;/span>&lt;/span>&lt;/span>&lt;span style="display:flex;">&lt;span>&lt;span style="color:#f8f8f8;text-decoration:underline"> &lt;/span>&lt;span style="color:#8f5902;font-style:italic"># Set to true on boards with a sound amplifier and an attached speaker&lt;/span>&lt;span style="color:#f8f8f8;text-decoration:underline">
+&lt;/span>&lt;/span>&lt;/span>&lt;span style="display:flex;">&lt;span>&lt;span style="color:#f8f8f8;text-decoration:underline"> &lt;/span>&lt;span style="color:#8f5902;font-style:italic"># (e.g. YardForce or Sabo, but NOT Universal); calls `soundctl sync` on startup.&lt;/span>&lt;span style="color:#f8f8f8;text-decoration:underline">
 &lt;/span>&lt;/span>&lt;/span>&lt;span style="display:flex;">&lt;span>&lt;span style="color:#f8f8f8;text-decoration:underline"> &lt;/span>&lt;span style="color:#204a87;font-weight:bold">enabled&lt;/span>&lt;span style="color:#000;font-weight:bold">:&lt;/span>&lt;span style="color:#f8f8f8;text-decoration:underline"> &lt;/span>&lt;span style="color:#204a87;font-weight:bold">true&lt;/span>&lt;span style="color:#f8f8f8;text-decoration:underline">
-&lt;/span>&lt;/span>&lt;/span>&lt;span style="display:flex;">&lt;span>&lt;span style="color:#f8f8f8;text-decoration:underline"> &lt;/span>&lt;span style="color:#8f5902;font-style:italic"># Currently available sound languages: en, de, fr, nl, pl, sv.&lt;/span>&lt;span style="color:#f8f8f8;text-decoration:underline">
+&lt;/span>&lt;/span>&lt;/span>&lt;span style="display:flex;">&lt;span>&lt;span style="color:#f8f8f8;text-decoration:underline"> &lt;/span>&lt;span style="color:#8f5902;font-style:italic"># Currently available sound languages: cs, da, de, en, es, fi, fr, it, lt, nl, no, pl, sv.&lt;/span>&lt;span style="color:#f8f8f8;text-decoration:underline">
 &lt;/span>&lt;/span>&lt;/span>&lt;span style="display:flex;">&lt;span>&lt;span style="color:#f8f8f8;text-decoration:underline"> &lt;/span>&lt;span style="color:#204a87;font-weight:bold">config_file&lt;/span>&lt;span style="color:#000;font-weight:bold">:&lt;/span>&lt;span style="color:#f8f8f8;text-decoration:underline"> &lt;/span>&lt;span style="color:#4e9a06">&amp;#34;/opt/open_mower_ros/src/open_mower/params/sounds_en.yaml&amp;#34;&lt;/span>&lt;span style="color:#f8f8f8;text-decoration:underline">
 &lt;/span>&lt;/span>&lt;/span>&lt;span style="display:flex;">&lt;span>&lt;span style="color:#f8f8f8;text-decoration:underline"> &lt;/span>&lt;span style="color:#8f5902;font-style:italic">#&lt;/span>&lt;span style="color:#f8f8f8;text-decoration:underline">
 &lt;/span>&lt;/span>&lt;/span>&lt;span style="display:flex;">&lt;span>&lt;span style="color:#f8f8f8;text-decoration:underline"> &lt;/span>&lt;span style="color:#8f5902;font-style:italic"># HW v1 only&lt;/span>&lt;span style="color:#f8f8f8;text-decoration:underline">
@@ -4371,7 +4381,7 @@ definition reaches the mower without any manual step.&lt;/li>
 &lt;/tr>
 &lt;tr>
 &lt;td>&lt;code>config_file&lt;/code>&lt;/td>
-&lt;td>The definition to use, &lt;strong>v2 only&lt;/strong>. Point it at the file of the language you want - &lt;code>en&lt;/code>, &lt;code>de&lt;/code>, &lt;code>fr&lt;/code>, &lt;code>nl&lt;/code>, &lt;code>pl&lt;/code> or &lt;code>sv&lt;/code>. A copy you keep in &lt;code>/data/sounds/&lt;/code> also works (and survives an image update, as long as that overlay is mounted).&lt;/td>
+&lt;td>The definition to use, &lt;strong>v2 only&lt;/strong>. Point it at the file of the language you want - &lt;code>cs&lt;/code>, &lt;code>da&lt;/code>, &lt;code>de&lt;/code>, &lt;code>en&lt;/code>, &lt;code>es&lt;/code>, &lt;code>fi&lt;/code>, &lt;code>fr&lt;/code>, &lt;code>it&lt;/code>, &lt;code>lt&lt;/code>, &lt;code>nl&lt;/code>, &lt;code>no&lt;/code>, &lt;code>pl&lt;/code> or &lt;code>sv&lt;/code>. A copy you keep in &lt;code>/data/sounds/&lt;/code> also works (and survives an image update, as long as that overlay is mounted).&lt;/td>
 &lt;/tr>
 &lt;tr>
 &lt;td>&lt;code>volume&lt;/code>&lt;/td>
@@ -4383,6 +4393,16 @@ definition reaches the mower without any manual step.&lt;/li>
 &lt;/tr>
 &lt;/tbody>
 &lt;/table>
+&lt;div class="alert alert-info" role="alert">
+&lt;h4 class="alert-heading">Changing the volume on the mower&lt;/h4>
+The volume keys of the panel change the master volume: &lt;strong>Up/Down&lt;/strong> on the
+Sabo and the SA 800 Pro, &lt;strong>Mon/Tue&lt;/strong> on the Classic 500 and &lt;strong>4H/6H&lt;/strong> on the SA
+type panels (5 % steps). The low level stores that value, and with &lt;code>volume: -1&lt;/code>
+it is what survives a restart; a configured &lt;code>0&lt;/code>..&lt;code>100&lt;/code> overrides it on every
+high-level start. The keys are listed under
+&lt;a href="https://openmower.de/latest/latest/docs/knowledge-base/operation/coverui/">Cover UI&lt;/a>
+.
+&lt;/div>
 &lt;div class="alert alert-info" role="alert">
 &lt;h4 class="alert-heading">Where the definitions live&lt;/h4>
 The shipped definitions are inside the image at
@@ -4516,7 +4536,462 @@ alt="OpenMower Gamepad Controls (image licensed from shutterstock.com)"/> &lt;fi
 &lt;h2 id="the-map">The Map&lt;/h2>
 &lt;p>The most important information for the Open Mower is its map. The map tells the robot in which areas the robot is allowed to drive &lt;strong>(= Navigation Area)&lt;/strong>, which areas need to be mowed &lt;strong>(= Mowing Area)&lt;/strong> and where the docking station is located. Using this information, the robot is able to do its work automatically.&lt;/p>
 &lt;p>Each area consists of &lt;strong>one outline&lt;/strong> and &lt;strong>multiple obstacles&lt;/strong>. The mower is allowed to drive inside the outline of all areas, except for the obstacles. This way you can exclude some parts of your lawn and prevent the mower from entering them.&lt;/p>
-&lt;p>The map is stored in the &lt;code>map.json&lt;/code> file that is located on the mower at &lt;code>/home/openmower/ros_home&lt;/code>&lt;/p></description></item><item><title>Docs: Change Hostname</title><link>https://openmower.de/latest/docs/knowledge-base/maintenance/change-hostname/</link><pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate><guid>https://openmower.de/latest/docs/knowledge-base/maintenance/change-hostname/</guid><description>
+&lt;p>The map is stored in the &lt;code>map.json&lt;/code> file that is located on the mower at &lt;code>/home/openmower/ros_home&lt;/code>&lt;/p></description></item><item><title>Docs: Classic 500 / 500B Panel</title><link>https://openmower.de/latest/docs/knowledge-base/operation/coverui/classic-500/</link><pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate><guid>https://openmower.de/latest/docs/knowledge-base/operation/coverui/classic-500/</guid><description>
+&lt;p>The Classic 500 (and 500B) panel has 14 keys — &lt;code>Clock&lt;/code>, &lt;code>Home&lt;/code>, &lt;code>▶&lt;/code>, &lt;code>S1&lt;/code>, &lt;code>S2&lt;/code>, &lt;code>Lock&lt;/code>, &lt;code>OK&lt;/code>
+and the seven weekday keys — and 18 LEDs. It works with the stock YardForce firmware as well
+as with the
+&lt;a href="https://github.com/ClemensElflein/CoverUI/blob/main/Firmware/CoverUI/YardForce/README.md" target="_blank" rel="noopener">OpenMower panel firmware&lt;/a>
+;
+the low level detects which one is talking.&lt;/p>
+&lt;figure>
+&lt;img src="https://openmower.de/latest/latest/docs/knowledge-base/operation/coverui/classic-500/images/panel.jpg"
+alt="Classic 500 panel"/> &lt;figcaption>
+&lt;p>Classic 500 panel&lt;/p>
+&lt;/figcaption>
+&lt;/figure>
+&lt;h2 id="leds">LEDs&lt;/h2>
+&lt;table>
+&lt;thead>
+&lt;tr>
+&lt;th>LED&lt;/th>
+&lt;th>Meaning&lt;/th>
+&lt;/tr>
+&lt;/thead>
+&lt;tbody>
+&lt;tr>
+&lt;td>&lt;code>S1&lt;/code>&lt;/td>
+&lt;td>High-level state: steady = idle, slow blink = autonomous (mowing, docking, undocking), fast blink = recording, off = ROS is not running&lt;/td>
+&lt;/tr>
+&lt;tr>
+&lt;td>&lt;code>S2&lt;/code>&lt;/td>
+&lt;td>Sub state: slow blink = docking, or recording an obstacle; fast blink = undocking, or recording the outline; off = no sub state&lt;/td>
+&lt;/tr>
+&lt;tr>
+&lt;td>&lt;code>Lifted&lt;/code>&lt;/td>
+&lt;td>Emergency: fast blink = stop button pressed, slow blink = lifted, tilted or collision, steady = emergency latched (needs a reset), off = no emergency&lt;/td>
+&lt;/tr>
+&lt;tr>
+&lt;td>&lt;code>Wire&lt;/code>&lt;/td>
+&lt;td>GPS quality: steady = worse than 15 cm or no fix, fast blink = worse than 10 cm, slow blink = worse than 5 cm, off = 5 cm or better&lt;/td>
+&lt;/tr>
+&lt;tr>
+&lt;td>&lt;code>Battery&lt;/code>&lt;/td>
+&lt;td>Steady = state of charge below 10 %&lt;/td>
+&lt;/tr>
+&lt;tr>
+&lt;td>&lt;code>Charge&lt;/code>&lt;/td>
+&lt;td>Docked: steady = 95 % or more, slow blink = 45 % or more, fast blink = below that; off = not docked&lt;/td>
+&lt;/tr>
+&lt;tr>
+&lt;td>&lt;code>2hr&lt;/code> … &lt;code>8hr&lt;/code>&lt;/td>
+&lt;td>GPS bar: dark while docked, all blinking fast without a fix (or a plain 2D/3D fix), all blinking slow with an RTK float, steady and filled by the accuracy with an RTK fix&lt;/td>
+&lt;/tr>
+&lt;tr>
+&lt;td>&lt;code>Mon&lt;/code> … &lt;code>Sun&lt;/code>&lt;/td>
+&lt;td>Battery bar: one LED per step of the state of charge; dark while the state of charge is unknown&lt;/td>
+&lt;/tr>
+&lt;/tbody>
+&lt;/table>
+&lt;h2 id="buttons">Buttons&lt;/h2>
+&lt;p>The shipped profile maps the keys like this:&lt;/p>
+&lt;table>
+&lt;thead>
+&lt;tr>
+&lt;th>Key&lt;/th>
+&lt;th>Action&lt;/th>
+&lt;/tr>
+&lt;/thead>
+&lt;tbody>
+&lt;tr>
+&lt;td>&lt;code>▶&lt;/code> (Play)&lt;/td>
+&lt;td>short: start mowing (idle), pause (mowing), continue (paused); long: reset emergency&lt;/td>
+&lt;/tr>
+&lt;tr>
+&lt;td>&lt;code>Home&lt;/code>&lt;/td>
+&lt;td>short: abort mowing and go home (mowing, paused)&lt;/td>
+&lt;/tr>
+&lt;tr>
+&lt;td>&lt;code>S1&lt;/code>&lt;/td>
+&lt;td>short: start mowing (idle), pause (mowing), continue (paused)&lt;/td>
+&lt;/tr>
+&lt;tr>
+&lt;td>&lt;code>S2&lt;/code>&lt;/td>
+&lt;td>short: abort mowing and go home (mowing, paused)&lt;/td>
+&lt;/tr>
+&lt;tr>
+&lt;td>&lt;code>Lock&lt;/code>&lt;/td>
+&lt;td>long: reset emergency&lt;/td>
+&lt;/tr>
+&lt;tr>
+&lt;td>&lt;code>Mon&lt;/code> / &lt;code>Tue&lt;/code>&lt;/td>
+&lt;td>volume up / down, 5 % per press&lt;/td>
+&lt;/tr>
+&lt;tr>
+&lt;td>&lt;code>Clock&lt;/code>, &lt;code>OK&lt;/code>, &lt;code>Wed&lt;/code> … &lt;code>Sun&lt;/code>&lt;/td>
+&lt;td>no action in the shipped profile — free for your own inputs&lt;/td>
+&lt;/tr>
+&lt;/tbody>
+&lt;/table>
+&lt;p>On a stock panel &lt;code>▶&lt;/code> and &lt;code>Home&lt;/code> are wired straight to the carrier board (GPIO8/9, carrier board
+v1.2.0 and later) and do not appear in the serial key frames; on an OpenMower firmware panel they
+come over the serial line. The actions are the same either way.&lt;/p></description></item><item><title>Docs: SA / SC Type Panel</title><link>https://openmower.de/latest/docs/knowledge-base/operation/coverui/sa/</link><pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate><guid>https://openmower.de/latest/docs/knowledge-base/operation/coverui/sa/</guid><description>
+&lt;p>The SA / SC type panel as 9-key variant has the four time keys &lt;code>4H&lt;/code>, &lt;code>6H&lt;/code>,
+&lt;code>8H&lt;/code>, &lt;code>10H&lt;/code>, the keys &lt;code>S1&lt;/code>, &lt;code>S2&lt;/code>, &lt;code>Home&lt;/code>, &lt;code>▶&lt;/code> and &lt;code>Lock&lt;/code>, as well as eleven LEDs. The 10-key variant
+additionally has a &lt;code>Setup&lt;/code> (WLAN) key, which the low level does not evaluate yet. The panel works
+with &lt;a href="https://github.com/ClemensElflein/CoverUI/blob/main/Firmware/CoverUI/YardForce/README.md" target="_blank" rel="noopener">OpenMower panel firmware&lt;/a>
+but is &lt;strong>not&lt;/strong> tested yet with the stock YardForce firmware!&lt;/p>
+&lt;div class="td-card-deck card-deck mb-4">
+&lt;div class="td-card card mb-4">
+&lt;div class="card-body">
+&lt;h5 class="card-title">
+9 keys / 11 LEDs
+&lt;/h5>
+&lt;p class="card-text">
+&lt;img src="images/panel.jpg" alt="SA / SC type panel, 9 keys / 11 LEDs">
+&lt;/p>
+&lt;/div>
+&lt;/div>
+&lt;div class="td-card card mb-4">
+&lt;div class="card-body">
+&lt;h5 class="card-title">
+10 keys / 12 LEDs
+&lt;/h5>
+&lt;p class="card-text">
+&lt;img src="images/panel_10btns.jpg" alt="SA / SC type panel, 10 keys / 12 LEDs">
+&lt;/p>
+&lt;/div>
+&lt;/div>
+&lt;/div>
+&lt;h2 id="leds">LEDs&lt;/h2>
+&lt;table>
+&lt;thead>
+&lt;tr>
+&lt;th>LED&lt;/th>
+&lt;th>Meaning&lt;/th>
+&lt;/tr>
+&lt;/thead>
+&lt;tbody>
+&lt;tr>
+&lt;td>&lt;code>S1&lt;/code>&lt;/td>
+&lt;td>High-level state: steady = idle, slow blink = autonomous (mowing, docking, undocking), fast blink = recording, off = ROS is not running&lt;/td>
+&lt;/tr>
+&lt;tr>
+&lt;td>&lt;code>S2&lt;/code>&lt;/td>
+&lt;td>Sub state: slow blink = docking, or recording an obstacle; fast blink = undocking, or recording the outline; off = no sub state&lt;/td>
+&lt;/tr>
+&lt;tr>
+&lt;td>&lt;code>Lifted&lt;/code>&lt;/td>
+&lt;td>Emergency: fast blink = stop button pressed, slow blink = lifted, tilted or collision, steady = emergency latched (needs a reset), off = no emergency&lt;/td>
+&lt;/tr>
+&lt;tr>
+&lt;td>&lt;code>WLAN&lt;/code>&lt;/td>
+&lt;td>GPS quality: steady = worse than 15 cm or no fix, fast blink = worse than 10 cm, slow blink = worse than 5 cm, off = 5 cm or better&lt;/td>
+&lt;/tr>
+&lt;tr>
+&lt;td>&lt;code>Battery&lt;/code>&lt;/td>
+&lt;td>Steady = state of charge below 10 %&lt;/td>
+&lt;/tr>
+&lt;tr>
+&lt;td>&lt;code>Charge&lt;/code>&lt;/td>
+&lt;td>Docked: steady = 95 % or more, slow blink = 45 % or more, fast blink = below that; off = not docked&lt;/td>
+&lt;/tr>
+&lt;tr>
+&lt;td>&lt;code>4H&lt;/code> …&lt;code>10H&lt;/code>&lt;/td>
+&lt;td>GPS bar: dark while docked, all blinking fast without a fix (or a plain 2D/3D fix), all blinking slow with an RTK float, steady and filled by the accuracy with an RTK fix&lt;/td>
+&lt;/tr>
+&lt;/tbody>
+&lt;/table>
+&lt;h2 id="buttons">Buttons&lt;/h2>
+&lt;p>The shipped profile maps the keys like this:&lt;/p>
+&lt;table>
+&lt;thead>
+&lt;tr>
+&lt;th>Key&lt;/th>
+&lt;th>Action&lt;/th>
+&lt;/tr>
+&lt;/thead>
+&lt;tbody>
+&lt;tr>
+&lt;td>&lt;code>▶&lt;/code> (Play)&lt;/td>
+&lt;td>short: start mowing (idle), pause (mowing), continue (paused); long: reset emergency&lt;/td>
+&lt;/tr>
+&lt;tr>
+&lt;td>&lt;code>Home&lt;/code>&lt;/td>
+&lt;td>short: abort mowing and go home (mowing, paused)&lt;/td>
+&lt;/tr>
+&lt;tr>
+&lt;td>&lt;code>S1&lt;/code>&lt;/td>
+&lt;td>short: start mowing (idle), pause (mowing), continue (paused)&lt;/td>
+&lt;/tr>
+&lt;tr>
+&lt;td>&lt;code>S2&lt;/code>&lt;/td>
+&lt;td>short: abort mowing and go home (mowing, paused)&lt;/td>
+&lt;/tr>
+&lt;tr>
+&lt;td>&lt;code>Lock&lt;/code>&lt;/td>
+&lt;td>long: reset emergency&lt;/td>
+&lt;/tr>
+&lt;tr>
+&lt;td>&lt;code>4H&lt;/code> / &lt;code>6H&lt;/code>&lt;/td>
+&lt;td>volume up / down, 5 % per press&lt;/td>
+&lt;/tr>
+&lt;tr>
+&lt;td>&lt;code>8H&lt;/code>, &lt;code>10H&lt;/code>, &lt;code>Setup&lt;/code>&lt;/td>
+&lt;td>no action in the shipped profile — free for your own inputs&lt;/td>
+&lt;/tr>
+&lt;/tbody>
+&lt;/table>
+&lt;p>On a stock panel &lt;code>▶&lt;/code> and &lt;code>Home&lt;/code> are wired straight to the carrier board (GPIO8/9, carrier board
+v1.2.0 and later) and do not appear in the serial key frames; on an OpenMower firmware panel they
+come over the serial line. The actions are the same either way.&lt;/p></description></item><item><title>Docs: SA 800 Pro Panel</title><link>https://openmower.de/latest/docs/knowledge-base/operation/coverui/sa800pro/</link><pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate><guid>https://openmower.de/latest/docs/knowledge-base/operation/coverui/sa800pro/</guid><description>
+&lt;p>The SA 800 Pro panel has a small LC display and six keys: &lt;code>Start&lt;/code>, &lt;code>Enter&lt;/code>, &lt;code>Home&lt;/code>, &lt;code>Back&lt;/code> and
+&lt;code>Up&lt;/code> / &lt;code>Down&lt;/code>. It needs the
+&lt;a href="https://github.com/ClemensElflein/CoverUI/blob/main/Firmware/CoverUI/YardForce/README.md" target="_blank" rel="noopener">OpenMower panel firmware&lt;/a>
+(the stock panel firmware is not supported).&lt;/p>
+&lt;figure>
+&lt;img src="https://openmower.de/latest/latest/docs/knowledge-base/operation/coverui/sa800pro/images/panel.jpg"
+alt="SA 800 Pro panel"/> &lt;figcaption>
+&lt;p>SA 800 Pro panel&lt;/p>
+&lt;/figcaption>
+&lt;/figure>
+&lt;h2 id="display">Display&lt;/h2>
+&lt;p>Instead of LEDs, the panel shows the states as symbols, text or a progress bar on its display:&lt;/p>
+&lt;table>
+&lt;thead>
+&lt;tr>
+&lt;th style="text-align:center">Element&lt;/th>
+&lt;th>Meaning&lt;/th>
+&lt;/tr>
+&lt;/thead>
+&lt;tbody>
+&lt;tr>
+&lt;td style="text-align:center">&lt;img src="images/brain-solid.svg" alt="ROS" width="30">&lt;/td>
+&lt;td>steady = idle, slow blink = autonomous (mowing, docking, undocking), fast blink = recording, off = ROS is not running&lt;/td>
+&lt;/tr>
+&lt;tr>
+&lt;td style="text-align:center">&lt;img src="images/car-burst-solid.svg" alt="Emergency" width="40">&lt;/td>
+&lt;td>fast blink = stop button pressed, slow blink = lifted, tilted or collision, steady = emergency latched (needs a reset), off = no emergency&lt;/td>
+&lt;/tr>
+&lt;tr>
+&lt;td style="text-align:center">&lt;img src="images/satellite-dish-solid.svg" alt="GPS" width="30">&lt;/td>
+&lt;td>steady = worse than 15 cm or no fix, fast blink = worse than 10 cm, slow blink = worse than 5 cm, off = 5 cm or better&lt;/td>
+&lt;/tr>
+&lt;tr>
+&lt;td style="text-align:center">&lt;img src="images/car-battery-solid.svg" alt="Battery" width="30">&lt;/td>
+&lt;td>steady = state of charge below 10 %&lt;/td>
+&lt;/tr>
+&lt;tr>
+&lt;td style="text-align:center">&lt;img src="images/charging-station-solid.svg" alt="Charge" width="30">&lt;/td>
+&lt;td>docked: steady = 95 % or more, slow blink = 45 % or more, fast blink = below that; off = not docked&lt;/td>
+&lt;/tr>
+&lt;/tbody>
+&lt;/table>
+&lt;h2 id="buttons">Buttons&lt;/h2>
+&lt;table>
+&lt;thead>
+&lt;tr>
+&lt;th>Key&lt;/th>
+&lt;th>Action&lt;/th>
+&lt;/tr>
+&lt;/thead>
+&lt;tbody>
+&lt;tr>
+&lt;td>&lt;code>Start&lt;/code>&lt;/td>
+&lt;td>short: start mowing (idle), pause (mowing), continue (paused)&lt;/td>
+&lt;/tr>
+&lt;tr>
+&lt;td>&lt;code>Home&lt;/code>&lt;/td>
+&lt;td>short: abort mowing and go home (mowing, paused)&lt;/td>
+&lt;/tr>
+&lt;tr>
+&lt;td>&lt;code>Enter&lt;/code>&lt;/td>
+&lt;td>long: reset emergency&lt;/td>
+&lt;/tr>
+&lt;tr>
+&lt;td>&lt;code>Up&lt;/code>/&lt;code>Down&lt;/code>&lt;/td>
+&lt;td>volume up / down, 5 % per press&lt;/td>
+&lt;/tr>
+&lt;/tbody>
+&lt;/table>
+&lt;div class="alert alert-info" role="alert">
+&lt;h4 class="alert-heading">Why does pressing a key start a countdown?&lt;/h4>
+To reach the Cover UI you have to open the lid, and the lid sits on the emergency stop switch, which
+triggers when it is opened. If you now press a key for an autonomous action (&lt;code>Start&lt;/code>, &lt;code>Home&lt;/code> or
+&lt;code>Enter&lt;/code>), the display shows a countdown (&amp;ldquo;close the lid&amp;rdquo;). Only when it is over does the panel send
+the emergency reset and the key itself (e.g. &lt;code>Start&lt;/code>) to the mower - so there is time to close the
+lid again before it starts moving.
+&lt;/div></description></item><item><title>Docs: Sabo Display</title><link>https://openmower.de/latest/docs/knowledge-base/operation/coverui/sabo/</link><pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate><guid>https://openmower.de/latest/docs/knowledge-base/operation/coverui/sabo/</guid><description>
+&lt;p>The Sabo mowers come with a display: a small LCD with four LEDs next to it. The keys around the
+display are context driven, the LEDs always show the same states.&lt;/p>
+&lt;div class="td-card-deck card-deck mb-4">
+&lt;div class="td-card card mb-4">
+&lt;div class="card-body">
+&lt;h5 class="card-title">
+Series I
+&lt;/h5>
+&lt;p class="card-text">
+&lt;img src="images/panel_s1.jpg" alt="Sabo display, Series I">
+&lt;/p>
+&lt;/div>
+&lt;/div>
+&lt;div class="td-card card mb-4">
+&lt;div class="card-body">
+&lt;h5 class="card-title">
+Series II
+&lt;/h5>
+&lt;p class="card-text">
+&lt;img src="images/panel_s2.jpg" alt="Sabo display, Series II">
+&lt;/p>
+&lt;/div>
+&lt;/div>
+&lt;/div>
+&lt;p>LCD Demo:&lt;/p>
+&lt;video controls preload="none" poster="images/lcd_demo_poster.jpg" style="width: 100%; max-width: 720px; border-radius: 4px;">
+&lt;source src="https://www.shbe.net/openmower/sabo/Sabo_LCD_20251212.mp4" type="video/mp4">
+Your browser cannot play the video - &lt;a href="https://www.shbe.net/openmower/sabo/Sabo_LCD_20251212.mp4">download it here&lt;/a>.
+&lt;/video>
+&lt;h2 id="leds">LEDs&lt;/h2>
+&lt;table>
+&lt;thead>
+&lt;tr>
+&lt;th>LED&lt;/th>
+&lt;th>Meaning&lt;/th>
+&lt;/tr>
+&lt;/thead>
+&lt;tbody>
+&lt;tr>
+&lt;td>Auto&lt;/td>
+&lt;td>&lt;img src="images/led-gn-on.gif" alt="green, steady"> autonomous mode, &lt;img src="images/led-gn-blink-slow.gif" alt="green, slow blink"> &amp;ldquo;hanging around&amp;rdquo; because of a pause or an error&lt;/td>
+&lt;/tr>
+&lt;tr>
+&lt;td>Driving/Mowing&lt;/td>
+&lt;td>&lt;img src="images/led-gn-on.gif" alt="green, steady"> mowing or navigating, &lt;img src="images/led-gn-blink-slow.gif" alt="green, slow blink"> paused&lt;/td>
+&lt;/tr>
+&lt;tr>
+&lt;td>House/Home&lt;/td>
+&lt;td>&lt;img src="images/led-gn-on.gif" alt="green, steady"> navigating to the dock / home&lt;/td>
+&lt;/tr>
+&lt;tr>
+&lt;td>Start/Play&lt;/td>
+&lt;td>&lt;img src="images/led-rd-blink-fast.gif" alt="red, fast blink"> emergency, &lt;img src="images/led-rd-blink-slow.gif" alt="red, slow blink"> waiting for ROS&lt;br>&lt;img src="images/led-gn-on.gif" alt="green, steady"> docked and charged, &lt;img src="images/led-gn-blink-slow.gif" alt="green, slow blink"> docked and charging, &lt;img src="images/led-gn-blink-fast.gif" alt="green, fast blink"> docked, but no or a faulty battery&lt;/td>
+&lt;/tr>
+&lt;/tbody>
+&lt;/table>
+&lt;h2 id="keys-around-the-display">Keys around the display&lt;/h2>
+&lt;table>
+&lt;thead>
+&lt;tr>
+&lt;th>Key&lt;/th>
+&lt;th>Main screen&lt;/th>
+&lt;th>Menu&lt;/th>
+&lt;th>Settings&lt;/th>
+&lt;/tr>
+&lt;/thead>
+&lt;tbody>
+&lt;tr>
+&lt;td>Up / Down&lt;/td>
+&lt;td>volume − / + (5 % steps, hold repeats)&lt;/td>
+&lt;td>previous / next item&lt;/td>
+&lt;td>previous / next setting&lt;/td>
+&lt;/tr>
+&lt;tr>
+&lt;td>Left/Right&lt;/td>
+&lt;td>–&lt;/td>
+&lt;td>–&lt;/td>
+&lt;td>decrease / increase value&lt;/td>
+&lt;/tr>
+&lt;tr>
+&lt;td>OK&lt;/td>
+&lt;td>–&lt;/td>
+&lt;td>open the entry&lt;/td>
+&lt;td>–&lt;/td>
+&lt;/tr>
+&lt;tr>
+&lt;td>Menu&lt;/td>
+&lt;td>open / close the menu&lt;/td>
+&lt;td>open / close the menu&lt;/td>
+&lt;td>open / close the menu&lt;/td>
+&lt;/tr>
+&lt;tr>
+&lt;td>Back&lt;/td>
+&lt;td>close the menu&lt;/td>
+&lt;td>close the menu&lt;/td>
+&lt;td>save &amp;amp; close&lt;/td>
+&lt;/tr>
+&lt;/tbody>
+&lt;/table>
+&lt;h2 id="buttons">Buttons&lt;/h2>
+&lt;p>The other keys are only present on one of the two series.&lt;/p>
+&lt;p>While idle:&lt;/p>
+&lt;table>
+&lt;thead>
+&lt;tr>
+&lt;th>Button&lt;/th>
+&lt;th style="text-align:center">Series-I&lt;/th>
+&lt;th style="text-align:center">Series-II&lt;/th>
+&lt;th>Short press&lt;/th>
+&lt;th>Long press (≥ 0.5 s)&lt;/th>
+&lt;/tr>
+&lt;/thead>
+&lt;tbody>
+&lt;tr>
+&lt;td>Driving/Mowing&lt;/td>
+&lt;td style="text-align:center">–&lt;/td>
+&lt;td style="text-align:center">✓&lt;/td>
+&lt;td>start mowing&lt;/td>
+&lt;td>&lt;/td>
+&lt;/tr>
+&lt;tr>
+&lt;td>Start/Play&lt;/td>
+&lt;td style="text-align:center">✓&lt;/td>
+&lt;td style="text-align:center">✓&lt;/td>
+&lt;td>start mowing&lt;/td>
+&lt;td>clear emergency&lt;/td>
+&lt;/tr>
+&lt;/tbody>
+&lt;/table>
+&lt;p>In any autonomous mode (mowing, docking, …):&lt;/p>
+&lt;table>
+&lt;thead>
+&lt;tr>
+&lt;th>Button&lt;/th>
+&lt;th style="text-align:center">Series-I&lt;/th>
+&lt;th style="text-align:center">Series-II&lt;/th>
+&lt;th>Short press&lt;/th>
+&lt;th>Long press (≥ 0.5 s)&lt;/th>
+&lt;/tr>
+&lt;/thead>
+&lt;tbody>
+&lt;tr>
+&lt;td>Driving/Mowing&lt;/td>
+&lt;td style="text-align:center">–&lt;/td>
+&lt;td style="text-align:center">✓&lt;/td>
+&lt;td>skip path&lt;/td>
+&lt;td>skip area&lt;/td>
+&lt;/tr>
+&lt;tr>
+&lt;td>House/Home&lt;/td>
+&lt;td style="text-align:center">–&lt;/td>
+&lt;td style="text-align:center">✓&lt;/td>
+&lt;td>go back home / dock&lt;/td>
+&lt;td>&lt;/td>
+&lt;/tr>
+&lt;tr>
+&lt;td>Select (left)&lt;/td>
+&lt;td style="text-align:center">✓&lt;/td>
+&lt;td style="text-align:center">–&lt;/td>
+&lt;td>skip path&lt;/td>
+&lt;td>skip area&lt;/td>
+&lt;/tr>
+&lt;tr>
+&lt;td>Start/Play&lt;/td>
+&lt;td style="text-align:center">✓&lt;/td>
+&lt;td style="text-align:center">✓&lt;/td>
+&lt;td>pause / continue mowing&lt;/td>
+&lt;td>clear emergency&lt;/td>
+&lt;/tr>
+&lt;/tbody>
+&lt;/table></description></item><item><title>Docs: Change Hostname</title><link>https://openmower.de/latest/docs/knowledge-base/maintenance/change-hostname/</link><pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate><guid>https://openmower.de/latest/docs/knowledge-base/maintenance/change-hostname/</guid><description>
 &lt;p>Changing the hostname is simple, thanks to the &lt;code>raspi-config&lt;/code> tool:&lt;/p>
 &lt;ul>
 &lt;li>&lt;strong>Run&lt;/strong> &lt;code>sudo raspi-config&lt;/code>&lt;/li>
@@ -4754,8 +5229,8 @@ It can be the case that this value is ok but the rtk state is not yet &amp;ldquo
 &lt;p>The firmware logs the following error repeatedly and the status LED blinks red:&lt;/p>
 &lt;div class="highlight">&lt;pre tabindex="0" style="background-color:#f8f8f8;-moz-tab-size:4;-o-tab-size:4;tab-size:4;">&lt;code class="language-text" data-lang="text">&lt;span style="display:flex;">&lt;span>Robot firmware &amp;#39;&amp;lt;name&amp;gt;&amp;#39; invalid for this hardware...
 &lt;/span>&lt;/span>&lt;/code>&lt;/pre>&lt;/div>&lt;p>This means the &lt;code>board:&lt;/code> value in your &lt;code>mower_params.yaml&lt;/code> does not match the
-mainboard that is actually installed. The firmware rejects the name and keeps
-waiting for a valid one.&lt;/p>
+board variant that is actually installed. The firmware rejects the name and
+keeps waiting for a valid one.&lt;/p>
 &lt;h2 id="fix">Fix&lt;/h2>
 &lt;ul class="nav nav-tabs" id="tabs-0" role="tablist">
 &lt;li class="nav-item">
@@ -4778,9 +5253,9 @@ id="tabs-00-00" role="tabpanel" aria-labelled-by="tabs-00-00-tab">
 &lt;p>Open the ROS configuration (this opens &lt;code>mower_params.yaml&lt;/code>):&lt;/p>
 &lt;div class="highlight">&lt;pre tabindex="0" style="background-color:#f8f8f8;-moz-tab-size:4;-o-tab-size:4;tab-size:4;">&lt;code class="language-bash" data-lang="bash">&lt;span style="display:flex;">&lt;span>openmower configure ros
 &lt;/span>&lt;/span>&lt;/code>&lt;/pre>&lt;/div>&lt;br>
-&lt;p>Set the &lt;code>board:&lt;/code> value under &lt;code>ll:&lt;/code> field to the board type that matches your hardware:&lt;/p>
+&lt;p>Set the &lt;code>board:&lt;/code> value under &lt;code>ll:&lt;/code> to the variant that matches your hardware:&lt;/p>
 &lt;div class="highlight">&lt;pre tabindex="0" style="background-color:#f8f8f8;-moz-tab-size:4;-o-tab-size:4;tab-size:4;">&lt;code class="language-yaml" data-lang="yaml">&lt;span style="display:flex;">&lt;span>&lt;span style="color:#204a87;font-weight:bold">ll&lt;/span>&lt;span style="color:#000;font-weight:bold">:&lt;/span>&lt;span style="color:#f8f8f8;text-decoration:underline">
-&lt;/span>&lt;/span>&lt;/span>&lt;span style="display:flex;">&lt;span>&lt;span style="color:#f8f8f8;text-decoration:underline"> &lt;/span>&lt;span style="color:#204a87;font-weight:bold">board&lt;/span>&lt;span style="color:#000;font-weight:bold">:&lt;/span>&lt;span style="color:#f8f8f8;text-decoration:underline"> &lt;/span>&lt;span style="color:#4e9a06">&amp;#34;YardForce&amp;#34;&lt;/span>&lt;span style="color:#f8f8f8;text-decoration:underline">
+&lt;/span>&lt;/span>&lt;/span>&lt;span style="display:flex;">&lt;span>&lt;span style="color:#f8f8f8;text-decoration:underline"> &lt;/span>&lt;span style="color:#204a87;font-weight:bold">board&lt;/span>&lt;span style="color:#000;font-weight:bold">:&lt;/span>&lt;span style="color:#f8f8f8;text-decoration:underline"> &lt;/span>&lt;span style="color:#4e9a06">&amp;#34;Worx&amp;#34;&lt;/span>&lt;span style="color:#f8f8f8;text-decoration:underline">
 &lt;/span>&lt;/span>&lt;/span>&lt;/code>&lt;/pre>&lt;/div>&lt;br>
 &lt;p>After saving, OpenMower restarts automatically and should boot with a green
 status LED.&lt;/p>
@@ -4803,23 +5278,46 @@ the change via:&lt;/p>
 for the full custom-build reference.&lt;/p>
 &lt;/div>
 &lt;/div>
-&lt;h2 id="valid-board-types">Valid board types&lt;/h2>
+&lt;h2 id="detected-automatically---no-setting-needed">Detected automatically - no setting needed&lt;/h2>
+&lt;p>These board variants are recognised at boot from the hardware itself, &lt;code>board:&lt;/code> is
+ignored for them:&lt;/p>
 &lt;table>
 &lt;thead>
 &lt;tr>
-&lt;th>Board type&lt;/th>
-&lt;th>Hardware&lt;/th>
+&lt;th>Board Variant&lt;/th>
+&lt;th>Detected by&lt;/th>
 &lt;/tr>
 &lt;/thead>
 &lt;tbody>
 &lt;tr>
+&lt;td>&lt;code>Sabo&lt;/code>&lt;/td>
+&lt;td>EEPROM on the carrier board&lt;/td>
+&lt;/tr>
+&lt;tr>
+&lt;td>&lt;code>xBot&lt;/code>&lt;/td>
+&lt;td>EEPROM on the carrier board&lt;/td>
+&lt;/tr>
+&lt;tr>
 &lt;td>&lt;code>YardForce&lt;/code>&lt;/td>
-&lt;td>Regular YardForce board&lt;/td>
+&lt;td>EEPROM as well as mower ESC on UARTD2 answers without the YFR4 protocol&lt;/td>
 &lt;/tr>
 &lt;tr>
 &lt;td>&lt;code>YardForce-V4&lt;/code>&lt;/td>
-&lt;td>YardForce board with YFR4-xESC (old Rev.4 mow motor)&lt;/td>
+&lt;td>EEPROM as well as mower ESC on UARTD2 answers with the YFR4 protocol&lt;/td>
 &lt;/tr>
+&lt;/tbody>
+&lt;/table>
+&lt;h2 id="boards-that-need-the-value">Boards that need the value&lt;/h2>
+&lt;p>For these boards the firmware waits until a matching name arrives, and that is
+where the &lt;code>Robot firmware ... invalid for this hardware&lt;/code> error comes from:&lt;/p>
+&lt;table>
+&lt;thead>
+&lt;tr>
+&lt;th>Board Variant&lt;/th>
+&lt;th>Hardware&lt;/th>
+&lt;/tr>
+&lt;/thead>
+&lt;tbody>
 &lt;tr>
 &lt;td>&lt;code>Universal-5S&lt;/code>&lt;/td>
 &lt;td>Universal board with 5S battery&lt;/td>
@@ -4847,6 +5345,9 @@ for the full custom-build reference.&lt;/p>
 &lt;/tbody>
 &lt;/table>
 &lt;p>The value must match exactly (including capitalization).&lt;/p>
+&lt;p>The value is the board variant, not strictly the board: &lt;code>Universal-5S&lt;/code>/&lt;code>7S&lt;/code>/&lt;code>8S&lt;/code>
+are the same Universal board with a different battery, &lt;code>Worx&lt;/code>, &lt;code>Lyfco-E1600&lt;/code> and
+&lt;code>Husq310MKII&lt;/code> are the same board with a different case and UI.&lt;/p>
 &lt;p>The default template with all valid values lives in the OpenMowerOS repository:
 &lt;a href="https://github.com/ClemensElflein/OpenMowerOS/blob/main/stage-openmower/40-openmower/files/home/openmower/params/mower_params.yaml" target="_blank" rel="noopener">mower_params.yaml&lt;/a>
 .&lt;/p></description></item><item><title>Docs: Mounting RoboClaws wheel spikes</title><link>https://openmower.de/latest/docs/contributions/mount-wheel-spikes/</link><pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate><guid>https://openmower.de/latest/docs/contributions/mount-wheel-spikes/</guid><description>

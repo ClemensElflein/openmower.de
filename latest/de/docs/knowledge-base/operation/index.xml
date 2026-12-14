@@ -166,4 +166,68 @@ alt="OpenMower-Gamepad-Steuerung (Bild von shutterstock.com lizenziert)"/> &lt;f
 &lt;h2 id="die-karte">Die Karte&lt;/h2>
 &lt;p>Die wichtigste Grundlage für OpenMower ist seine Karte. Sie legt fest, wo der Roboter fahren darf &lt;strong>(= Navigationsfläche)&lt;/strong>, welche Flächen er mähen soll &lt;strong>(= Mähfläche)&lt;/strong> und wo die Ladestation steht. Mit diesen Informationen kann der Roboter selbstständig arbeiten.&lt;/p>
 &lt;p>Jede Fläche besteht aus &lt;strong>einer Umrandung&lt;/strong> und &lt;strong>mehreren Hindernissen&lt;/strong>. Der Mäher darf innerhalb der Umrandungen aller Flächen fahren, mit Ausnahme der Hindernisse. So kannst du Teile deines Rasens ausschließen und verhindern, dass der Mäher dort hineinfährt.&lt;/p>
-&lt;p>Die Karte wird in der Datei &lt;code>map.json&lt;/code> gespeichert. Sie liegt auf dem Mäher unter &lt;code>/home/openmower/ros_home&lt;/code>.&lt;/p></description></item></channel></rss>
+&lt;p>Die Karte wird in der Datei &lt;code>map.json&lt;/code> gespeichert. Sie liegt auf dem Mäher unter &lt;code>/home/openmower/ros_home&lt;/code>.&lt;/p></description></item><item><title>Docs: Cover UI</title><link>https://openmower.de/latest/de/docs/knowledge-base/operation/coverui/</link><pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate><guid>https://openmower.de/latest/de/docs/knowledge-base/operation/coverui/</guid><description>
+&lt;p>Die &lt;strong>Cover UI&lt;/strong> ist das Eingabe-Panel des Mähers. Die YardForce-Panels zeigen ihren Zustand
+mit einer Reihe von LEDs, der SA 800 Pro und der Sabo haben ein kleines LCD. Angesteuert wird es
+vom Low Level, deshalb sieht ein Zustand immer gleich aus – egal, ob das Panel die
+Original-Firmware von YardForce oder die
+&lt;a href="https://github.com/ClemensElflein/CoverUI/blob/main/Firmware/CoverUI/YardForce/README.md" target="_blank" rel="noopener">OpenMower-Panel-Firmware&lt;/a>
+fährt.&lt;/p>
+&lt;h2 id="welches-panel-habe-ich">Welches Panel habe ich?&lt;/h2>
+&lt;table>
+&lt;thead>
+&lt;tr>
+&lt;th>Mäher&lt;/th>
+&lt;th>Panel&lt;/th>
+&lt;th>Referenz&lt;/th>
+&lt;/tr>
+&lt;/thead>
+&lt;tbody>
+&lt;tr>
+&lt;td>YardForce Classic 500 / 500B&lt;/td>
+&lt;td>Kalender-Panel, Tasten &lt;code>Mon&lt;/code>–&lt;code>Sun&lt;/code>&lt;/td>
+&lt;td>&lt;a href="https://openmower.de/latest/latest/de/docs/knowledge-base/operation/coverui/classic-500/">Classic 500 / 500B&lt;/a>
+&lt;/td>
+&lt;/tr>
+&lt;tr>
+&lt;td>YardForce SA/SC-Typ&lt;/td>
+&lt;td>Tasten &lt;code>4H&lt;/code> / &lt;code>6H&lt;/code> / &lt;code>8H&lt;/code> / &lt;code>10H&lt;/code>&lt;/td>
+&lt;td>&lt;a href="https://openmower.de/latest/latest/de/docs/knowledge-base/operation/coverui/sa/">SA / SC-Typ&lt;/a>
+&lt;/td>
+&lt;/tr>
+&lt;tr>
+&lt;td>YardForce SA 800 Pro&lt;/td>
+&lt;td>Tasten rund um das LCD&lt;/td>
+&lt;td>&lt;a href="https://openmower.de/latest/latest/de/docs/knowledge-base/operation/coverui/sa800pro/">SA 800 Pro&lt;/a>
+&lt;/td>
+&lt;/tr>
+&lt;tr>
+&lt;td>Sabo MOWiT 500F, John Deere Tango E5&lt;/td>
+&lt;td>Tasten und LEDs rund um das LCD&lt;/td>
+&lt;td>&lt;a href="https://openmower.de/latest/latest/de/docs/knowledge-base/operation/coverui/sabo/">Sabo&lt;/a>
+&lt;/td>
+&lt;/tr>
+&lt;/tbody>
+&lt;/table>
+&lt;h2 id="panel-firmware">Panel-Firmware&lt;/h2>
+&lt;p>Ein Stock-Panel von YardForce trägt entweder die OpenMower-Panel-Firmware aus dem
+&lt;a href="https://github.com/ClemensElflein/CoverUI/blob/main/Firmware/CoverUI/YardForce/README.md" target="_blank" rel="noopener">CoverUI-Repository&lt;/a>
+oder die Original-Firmware von YardForce. Das Low Level erkennt die Panel-Familie selbst, es muss
+also nichts konfiguriert werden: ab der OpenMower-Firmware 1.6 werden auch Stock-Panels
+unterstützt. Der SA 800 Pro braucht die OpenMower-Panel-Firmware.&lt;/p>
+&lt;div class="alert alert-info" role="alert">
+&lt;h4 class="alert-heading">Lautstärke&lt;/h4>
+Die Lautstärketasten des Panels stellen die Gesamtlautstärke in 5-%-Schritten: &lt;code>Mon&lt;/code> / &lt;code>Tue&lt;/code> beim
+Classic 500, &lt;code>4H&lt;/code> / &lt;code>6H&lt;/code> beim SA-Typ und Up / Down beim SA 800 Pro und beim Sabo. Den Wert, den das
+Low Level speichert, übersteht einen Neustart – siehe &lt;a href="https://openmower.de/latest/latest/de/docs/knowledge-base/configuration/sound/">Sound&lt;/a>
+.
+&lt;/div>
+&lt;h2 id="schalter-und-not-aus-eingänge">Schalter und Not-Aus-Eingänge&lt;/h2>
+&lt;p>Die Tasten des Panels sind normale Eingänge und werden in der &lt;code>inputs.yaml&lt;/code> konfiguriert; die
+mitgelieferten Profile im &lt;a href="https://github.com/ClemensElflein/open_mower_ros/tree/main/src/open_mower/params/hardware_specific" target="_blank" rel="noopener">ROS-Repository&lt;/a>
+bilden die Tasten jedes Panels bereits ab. Bei einem Stock-Panel sind die Tasten &lt;code>Play&lt;/code> und &lt;code>Home&lt;/code>
+direkt auf der Carrierplatine verdrahtet (GPIO8/9, Carrierplatine ab v1.2.0) und tauchen nie in den
+Tastatur-Frames der seriellen Verbindung auf; bei einem Panel mit OpenMower-Firmware kommen sie
+über die serielle Leitung. Beides landet in denselben Aktionen. Wie du Eingaben ergänzt oder
+änderst, steht unter &lt;a href="https://openmower.de/latest/latest/de/docs/knowledge-base/configuration/configure-gpio-inputs/">GPIO-Eingänge konfigurieren&lt;/a>
+.&lt;/p></description></item></channel></rss>

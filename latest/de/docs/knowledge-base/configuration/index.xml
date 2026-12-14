@@ -821,9 +821,10 @@ geänderte Definition erreicht den Mäher also ohne manuellen Schritt.&lt;/li>
 &lt;/span>&lt;/span>&lt;/span>&lt;span style="display:flex;">&lt;span>&lt;span style="color:#f8f8f8;text-decoration:underline"> &lt;/span>&lt;span style="color:#8f5902;font-style:italic">#&lt;/span>&lt;span style="color:#f8f8f8;text-decoration:underline">
 &lt;/span>&lt;/span>&lt;/span>&lt;span style="display:flex;">&lt;span>&lt;span style="color:#f8f8f8;text-decoration:underline"> &lt;/span>&lt;span style="color:#8f5902;font-style:italic"># HW v2 only&lt;/span>&lt;span style="color:#f8f8f8;text-decoration:underline">
 &lt;/span>&lt;/span>&lt;/span>&lt;span style="display:flex;">&lt;span>&lt;span style="color:#f8f8f8;text-decoration:underline"> &lt;/span>&lt;span style="color:#8f5902;font-style:italic">#&lt;/span>&lt;span style="color:#f8f8f8;text-decoration:underline">
-&lt;/span>&lt;/span>&lt;/span>&lt;span style="display:flex;">&lt;span>&lt;span style="color:#f8f8f8;text-decoration:underline"> &lt;/span>&lt;span style="color:#8f5902;font-style:italic"># Set to true on boards with a sound amplifier/speaker, will call `soundctl sync` on startup&lt;/span>&lt;span style="color:#f8f8f8;text-decoration:underline">
+&lt;/span>&lt;/span>&lt;/span>&lt;span style="display:flex;">&lt;span>&lt;span style="color:#f8f8f8;text-decoration:underline"> &lt;/span>&lt;span style="color:#8f5902;font-style:italic"># Set to true on boards with a sound amplifier and an attached speaker&lt;/span>&lt;span style="color:#f8f8f8;text-decoration:underline">
+&lt;/span>&lt;/span>&lt;/span>&lt;span style="display:flex;">&lt;span>&lt;span style="color:#f8f8f8;text-decoration:underline"> &lt;/span>&lt;span style="color:#8f5902;font-style:italic"># (e.g. YardForce or Sabo, but NOT Universal); calls `soundctl sync` on startup.&lt;/span>&lt;span style="color:#f8f8f8;text-decoration:underline">
 &lt;/span>&lt;/span>&lt;/span>&lt;span style="display:flex;">&lt;span>&lt;span style="color:#f8f8f8;text-decoration:underline"> &lt;/span>&lt;span style="color:#204a87;font-weight:bold">enabled&lt;/span>&lt;span style="color:#000;font-weight:bold">:&lt;/span>&lt;span style="color:#f8f8f8;text-decoration:underline"> &lt;/span>&lt;span style="color:#204a87;font-weight:bold">true&lt;/span>&lt;span style="color:#f8f8f8;text-decoration:underline">
-&lt;/span>&lt;/span>&lt;/span>&lt;span style="display:flex;">&lt;span>&lt;span style="color:#f8f8f8;text-decoration:underline"> &lt;/span>&lt;span style="color:#8f5902;font-style:italic"># Currently available sound languages: en, de, fr, nl, pl, sv.&lt;/span>&lt;span style="color:#f8f8f8;text-decoration:underline">
+&lt;/span>&lt;/span>&lt;/span>&lt;span style="display:flex;">&lt;span>&lt;span style="color:#f8f8f8;text-decoration:underline"> &lt;/span>&lt;span style="color:#8f5902;font-style:italic"># Currently available sound languages: cs, da, de, en, es, fi, fr, it, lt, nl, no, pl, sv.&lt;/span>&lt;span style="color:#f8f8f8;text-decoration:underline">
 &lt;/span>&lt;/span>&lt;/span>&lt;span style="display:flex;">&lt;span>&lt;span style="color:#f8f8f8;text-decoration:underline"> &lt;/span>&lt;span style="color:#204a87;font-weight:bold">config_file&lt;/span>&lt;span style="color:#000;font-weight:bold">:&lt;/span>&lt;span style="color:#f8f8f8;text-decoration:underline"> &lt;/span>&lt;span style="color:#4e9a06">&amp;#34;/opt/open_mower_ros/src/open_mower/params/sounds_en.yaml&amp;#34;&lt;/span>&lt;span style="color:#f8f8f8;text-decoration:underline">
 &lt;/span>&lt;/span>&lt;/span>&lt;span style="display:flex;">&lt;span>&lt;span style="color:#f8f8f8;text-decoration:underline"> &lt;/span>&lt;span style="color:#8f5902;font-style:italic">#&lt;/span>&lt;span style="color:#f8f8f8;text-decoration:underline">
 &lt;/span>&lt;/span>&lt;/span>&lt;span style="display:flex;">&lt;span>&lt;span style="color:#f8f8f8;text-decoration:underline"> &lt;/span>&lt;span style="color:#8f5902;font-style:italic"># HW v1 only&lt;/span>&lt;span style="color:#f8f8f8;text-decoration:underline">
@@ -843,7 +844,7 @@ geänderte Definition erreicht den Mäher also ohne manuellen Schritt.&lt;/li>
 &lt;/tr>
 &lt;tr>
 &lt;td>&lt;code>config_file&lt;/code>&lt;/td>
-&lt;td>Die zu verwendende Definition, &lt;strong>nur v2&lt;/strong>. Zeig sie auf die Datei der gewünschten Sprache (en, de, fr, nl, pl oder sv). Eine Kopie in &lt;code>/data/sounds/&lt;/code> funktioniert auch (und übersteht ein Image-Update, solange dieses Overlay gemountet ist).&lt;/td>
+&lt;td>Die zu verwendende Definition, &lt;strong>nur v2&lt;/strong>. Zeig sie auf die Datei der gewünschten Sprache (cs, da, de, en, es, fi, fr, it, lt, nl, no, pl oder sv). Eine Kopie in &lt;code>/data/sounds/&lt;/code> funktioniert auch (und übersteht ein Image-Update, solange dieses Overlay gemountet ist).&lt;/td>
 &lt;/tr>
 &lt;tr>
 &lt;td>&lt;code>volume&lt;/code>&lt;/td>
@@ -855,6 +856,16 @@ geänderte Definition erreicht den Mäher also ohne manuellen Schritt.&lt;/li>
 &lt;/tr>
 &lt;/tbody>
 &lt;/table>
+&lt;div class="alert alert-info" role="alert">
+&lt;h4 class="alert-heading">Lautstärke am Mäher ändern&lt;/h4>
+Die Lautstärketasten des Panels ändern die Master-Lautstärke: &lt;strong>Up/Down&lt;/strong> beim
+Sabo und beim SA 800 Pro, &lt;strong>Mon/Tue&lt;/strong> beim Classic 500 und &lt;strong>4H/6H&lt;/strong> beim SA-Typ
+(5-%-Schritte). Das Low Level speichert den Wert, und mit &lt;code>volume: -1&lt;/code> ist er es,
+der einen Neustart übersteht; ein konfigurierter Wert &lt;code>0&lt;/code>..&lt;code>100&lt;/code> überschreibt ihn
+bei jedem Start des High Level. Die Tasten stehen unter
+&lt;a href="https://openmower.de/latest/latest/de/docs/knowledge-base/operation/coverui/">Cover UI&lt;/a>
+.
+&lt;/div>
 &lt;div class="alert alert-info" role="alert">
 &lt;h4 class="alert-heading">Wo die Definitionen liegen&lt;/h4>
 Die mitgelieferten Definitionen liegen im Image unter

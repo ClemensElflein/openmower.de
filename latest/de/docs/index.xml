@@ -1801,6 +1801,15 @@ title="2 Innen großzügig abdichten">
 &lt;h4 class="alert-heading">Hinweis&lt;/h4>
 Stelle den Mäher am besten in die Ladestation, damit der Akku nicht leer wird und laden kann.
 &lt;/div>
+&lt;h3 id="die-coverui-bedienen">Die CoverUI bedienen&lt;/h3>
+&lt;p>Die Tasten rund um das LCD sind kontextabhängig:&lt;/p>
+&lt;ul>
+&lt;li>&lt;strong>Up/Down&lt;/strong> ändern auf dem Hauptschirm die Lautstärke (5-%-Schritte, Halten wiederholt). Ein Toast zeigt den Wert, und das Low Level speichert ihn – er übersteht also einen Neustart.&lt;/li>
+&lt;li>&lt;strong>Menu&lt;/strong> öffnet das Menü (Settings / Battery / Inputs / About); &lt;strong>Back&lt;/strong> schließt es und kehrt zum Hauptschirm zurück.&lt;/li>
+&lt;li>Im Menüpunkt &lt;strong>Settings&lt;/strong> wählen Up/Down einen Eintrag und Left/Right ändern den Wert. Gespeichert wird beim Verlassen des Screens.&lt;/li>
+&lt;li>Die LEDs und Tasten sind unter &lt;a href="https://openmower.de/latest/latest/de/docs/knowledge-base/operation/coverui/sabo/">Sabo-Display&lt;/a>
+beschrieben.&lt;/li>
+&lt;/ul>
 &lt;p>Wenn alles in Ordnung aussieht, mache mit der &lt;a href="https://openmower.de/latest/latest/de/docs/step-by-step/3-software-setup/">Software-Einrichtung&lt;/a>
 weiter.&lt;/p>
 &lt;p>Andernfalls &lt;strong>höre hier auf und bitte auf dem Discord-Server um Hilfe&lt;/strong>.&lt;/p></description></item><item><title>Docs: Schritt 2.2: SD-Karte vorbereiten</title><link>https://openmower.de/latest/de/docs/step-by-step/2-robot-modification/prepare-the-parts/prepare-sd-card/</link><pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate><guid>https://openmower.de/latest/de/docs/step-by-step/2-robot-modification/prepare-the-parts/prepare-sd-card/</guid><description>
@@ -4284,9 +4293,10 @@ geänderte Definition erreicht den Mäher also ohne manuellen Schritt.&lt;/li>
 &lt;/span>&lt;/span>&lt;/span>&lt;span style="display:flex;">&lt;span>&lt;span style="color:#f8f8f8;text-decoration:underline"> &lt;/span>&lt;span style="color:#8f5902;font-style:italic">#&lt;/span>&lt;span style="color:#f8f8f8;text-decoration:underline">
 &lt;/span>&lt;/span>&lt;/span>&lt;span style="display:flex;">&lt;span>&lt;span style="color:#f8f8f8;text-decoration:underline"> &lt;/span>&lt;span style="color:#8f5902;font-style:italic"># HW v2 only&lt;/span>&lt;span style="color:#f8f8f8;text-decoration:underline">
 &lt;/span>&lt;/span>&lt;/span>&lt;span style="display:flex;">&lt;span>&lt;span style="color:#f8f8f8;text-decoration:underline"> &lt;/span>&lt;span style="color:#8f5902;font-style:italic">#&lt;/span>&lt;span style="color:#f8f8f8;text-decoration:underline">
-&lt;/span>&lt;/span>&lt;/span>&lt;span style="display:flex;">&lt;span>&lt;span style="color:#f8f8f8;text-decoration:underline"> &lt;/span>&lt;span style="color:#8f5902;font-style:italic"># Set to true on boards with a sound amplifier/speaker, will call `soundctl sync` on startup&lt;/span>&lt;span style="color:#f8f8f8;text-decoration:underline">
+&lt;/span>&lt;/span>&lt;/span>&lt;span style="display:flex;">&lt;span>&lt;span style="color:#f8f8f8;text-decoration:underline"> &lt;/span>&lt;span style="color:#8f5902;font-style:italic"># Set to true on boards with a sound amplifier and an attached speaker&lt;/span>&lt;span style="color:#f8f8f8;text-decoration:underline">
+&lt;/span>&lt;/span>&lt;/span>&lt;span style="display:flex;">&lt;span>&lt;span style="color:#f8f8f8;text-decoration:underline"> &lt;/span>&lt;span style="color:#8f5902;font-style:italic"># (e.g. YardForce or Sabo, but NOT Universal); calls `soundctl sync` on startup.&lt;/span>&lt;span style="color:#f8f8f8;text-decoration:underline">
 &lt;/span>&lt;/span>&lt;/span>&lt;span style="display:flex;">&lt;span>&lt;span style="color:#f8f8f8;text-decoration:underline"> &lt;/span>&lt;span style="color:#204a87;font-weight:bold">enabled&lt;/span>&lt;span style="color:#000;font-weight:bold">:&lt;/span>&lt;span style="color:#f8f8f8;text-decoration:underline"> &lt;/span>&lt;span style="color:#204a87;font-weight:bold">true&lt;/span>&lt;span style="color:#f8f8f8;text-decoration:underline">
-&lt;/span>&lt;/span>&lt;/span>&lt;span style="display:flex;">&lt;span>&lt;span style="color:#f8f8f8;text-decoration:underline"> &lt;/span>&lt;span style="color:#8f5902;font-style:italic"># Currently available sound languages: en, de, fr, nl, pl, sv.&lt;/span>&lt;span style="color:#f8f8f8;text-decoration:underline">
+&lt;/span>&lt;/span>&lt;/span>&lt;span style="display:flex;">&lt;span>&lt;span style="color:#f8f8f8;text-decoration:underline"> &lt;/span>&lt;span style="color:#8f5902;font-style:italic"># Currently available sound languages: cs, da, de, en, es, fi, fr, it, lt, nl, no, pl, sv.&lt;/span>&lt;span style="color:#f8f8f8;text-decoration:underline">
 &lt;/span>&lt;/span>&lt;/span>&lt;span style="display:flex;">&lt;span>&lt;span style="color:#f8f8f8;text-decoration:underline"> &lt;/span>&lt;span style="color:#204a87;font-weight:bold">config_file&lt;/span>&lt;span style="color:#000;font-weight:bold">:&lt;/span>&lt;span style="color:#f8f8f8;text-decoration:underline"> &lt;/span>&lt;span style="color:#4e9a06">&amp;#34;/opt/open_mower_ros/src/open_mower/params/sounds_en.yaml&amp;#34;&lt;/span>&lt;span style="color:#f8f8f8;text-decoration:underline">
 &lt;/span>&lt;/span>&lt;/span>&lt;span style="display:flex;">&lt;span>&lt;span style="color:#f8f8f8;text-decoration:underline"> &lt;/span>&lt;span style="color:#8f5902;font-style:italic">#&lt;/span>&lt;span style="color:#f8f8f8;text-decoration:underline">
 &lt;/span>&lt;/span>&lt;/span>&lt;span style="display:flex;">&lt;span>&lt;span style="color:#f8f8f8;text-decoration:underline"> &lt;/span>&lt;span style="color:#8f5902;font-style:italic"># HW v1 only&lt;/span>&lt;span style="color:#f8f8f8;text-decoration:underline">
@@ -4306,7 +4316,7 @@ geänderte Definition erreicht den Mäher also ohne manuellen Schritt.&lt;/li>
 &lt;/tr>
 &lt;tr>
 &lt;td>&lt;code>config_file&lt;/code>&lt;/td>
-&lt;td>Die zu verwendende Definition, &lt;strong>nur v2&lt;/strong>. Zeig sie auf die Datei der gewünschten Sprache (en, de, fr, nl, pl oder sv). Eine Kopie in &lt;code>/data/sounds/&lt;/code> funktioniert auch (und übersteht ein Image-Update, solange dieses Overlay gemountet ist).&lt;/td>
+&lt;td>Die zu verwendende Definition, &lt;strong>nur v2&lt;/strong>. Zeig sie auf die Datei der gewünschten Sprache (cs, da, de, en, es, fi, fr, it, lt, nl, no, pl oder sv). Eine Kopie in &lt;code>/data/sounds/&lt;/code> funktioniert auch (und übersteht ein Image-Update, solange dieses Overlay gemountet ist).&lt;/td>
 &lt;/tr>
 &lt;tr>
 &lt;td>&lt;code>volume&lt;/code>&lt;/td>
@@ -4318,6 +4328,16 @@ geänderte Definition erreicht den Mäher also ohne manuellen Schritt.&lt;/li>
 &lt;/tr>
 &lt;/tbody>
 &lt;/table>
+&lt;div class="alert alert-info" role="alert">
+&lt;h4 class="alert-heading">Lautstärke am Mäher ändern&lt;/h4>
+Die Lautstärketasten des Panels ändern die Master-Lautstärke: &lt;strong>Up/Down&lt;/strong> beim
+Sabo und beim SA 800 Pro, &lt;strong>Mon/Tue&lt;/strong> beim Classic 500 und &lt;strong>4H/6H&lt;/strong> beim SA-Typ
+(5-%-Schritte). Das Low Level speichert den Wert, und mit &lt;code>volume: -1&lt;/code> ist er es,
+der einen Neustart übersteht; ein konfigurierter Wert &lt;code>0&lt;/code>..&lt;code>100&lt;/code> überschreibt ihn
+bei jedem Start des High Level. Die Tasten stehen unter
+&lt;a href="https://openmower.de/latest/latest/de/docs/knowledge-base/operation/coverui/">Cover UI&lt;/a>
+.
+&lt;/div>
 &lt;div class="alert alert-info" role="alert">
 &lt;h4 class="alert-heading">Wo die Definitionen liegen&lt;/h4>
 Die mitgelieferten Definitionen liegen im Image unter
@@ -4453,7 +4473,467 @@ alt="OpenMower-Gamepad-Steuerung (Bild von shutterstock.com lizenziert)"/> &lt;f
 &lt;h2 id="die-karte">Die Karte&lt;/h2>
 &lt;p>Die wichtigste Grundlage für OpenMower ist seine Karte. Sie legt fest, wo der Roboter fahren darf &lt;strong>(= Navigationsfläche)&lt;/strong>, welche Flächen er mähen soll &lt;strong>(= Mähfläche)&lt;/strong> und wo die Ladestation steht. Mit diesen Informationen kann der Roboter selbstständig arbeiten.&lt;/p>
 &lt;p>Jede Fläche besteht aus &lt;strong>einer Umrandung&lt;/strong> und &lt;strong>mehreren Hindernissen&lt;/strong>. Der Mäher darf innerhalb der Umrandungen aller Flächen fahren, mit Ausnahme der Hindernisse. So kannst du Teile deines Rasens ausschließen und verhindern, dass der Mäher dort hineinfährt.&lt;/p>
-&lt;p>Die Karte wird in der Datei &lt;code>map.json&lt;/code> gespeichert. Sie liegt auf dem Mäher unter &lt;code>/home/openmower/ros_home&lt;/code>.&lt;/p></description></item><item><title>Docs: Hostnamen ändern</title><link>https://openmower.de/latest/de/docs/knowledge-base/maintenance/change-hostname/</link><pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate><guid>https://openmower.de/latest/de/docs/knowledge-base/maintenance/change-hostname/</guid><description>
+&lt;p>Die Karte wird in der Datei &lt;code>map.json&lt;/code> gespeichert. Sie liegt auf dem Mäher unter &lt;code>/home/openmower/ros_home&lt;/code>.&lt;/p></description></item><item><title>Docs: Panel Classic 500 / 500B</title><link>https://openmower.de/latest/de/docs/knowledge-base/operation/coverui/classic-500/</link><pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate><guid>https://openmower.de/latest/de/docs/knowledge-base/operation/coverui/classic-500/</guid><description>
+&lt;p>Das Panel des Classic 500 (und 500B) hat 14 Tasten – &lt;code>Clock&lt;/code>, &lt;code>Home&lt;/code>, &lt;code>▶&lt;/code>, &lt;code>S1&lt;/code>, &lt;code>S2&lt;/code>, &lt;code>Lock&lt;/code>,
+&lt;code>OK&lt;/code> und die sieben Wochentagstasten, sowie 18 LEDs. Es läuft sowohl mit der Original-Firmware
+von YardForce als auch mit der
+&lt;a href="https://github.com/ClemensElflein/CoverUI/blob/main/Firmware/CoverUI/YardForce/README.md" target="_blank" rel="noopener">OpenMower-Panel-Firmware&lt;/a>
+;
+das Low Level erkennt selbst, welche spricht.&lt;/p>
+&lt;figure>
+&lt;img src="https://openmower.de/latest/latest/de/docs/knowledge-base/operation/coverui/classic-500/images/panel.jpg"
+alt="Classic 500 Panel"/> &lt;figcaption>
+&lt;p>Classic 500 Panel&lt;/p>
+&lt;/figcaption>
+&lt;/figure>
+&lt;h2 id="leds">LEDs&lt;/h2>
+&lt;table>
+&lt;thead>
+&lt;tr>
+&lt;th>LED&lt;/th>
+&lt;th>Bedeutung&lt;/th>
+&lt;/tr>
+&lt;/thead>
+&lt;tbody>
+&lt;tr>
+&lt;td>&lt;code>S1&lt;/code>&lt;/td>
+&lt;td>High-Level-Zustand: an = Idle, langsames Blinken = Autonomous (Mähen, Docken, Undocken), schnelles Blinken = Aufzeichnung, aus = ROS läuft nicht&lt;/td>
+&lt;/tr>
+&lt;tr>
+&lt;td>&lt;code>S2&lt;/code>&lt;/td>
+&lt;td>Unterzustand: langsames Blinken = Docken oder Aufzeichnen eines Hindernisses; schnelles Blinken = Undocken oder Aufzeichnen der Umrandung; aus = kein Unterzustand&lt;/td>
+&lt;/tr>
+&lt;tr>
+&lt;td>&lt;code>Lifted&lt;/code>&lt;/td>
+&lt;td>Not-Aus: schnelles Blinken = Stopptaste gedrückt, langsames Blinken = angehoben, gekippt oder Kollision, an = Not-Aus verriegelt (muss quittiert werden), aus = kein Not-Aus&lt;/td>
+&lt;/tr>
+&lt;tr>
+&lt;td>&lt;code>Wire&lt;/code>&lt;/td>
+&lt;td>GPS-Qualität: an = schlechter als 15 cm oder kein Fix, schnelles Blinken = schlechter als 10 cm, langsames Blinken = schlechter als 5 cm, aus = 5 cm oder besser&lt;/td>
+&lt;/tr>
+&lt;tr>
+&lt;td>&lt;code>Battery&lt;/code>&lt;/td>
+&lt;td>An = Ladezustand unter 10 %&lt;/td>
+&lt;/tr>
+&lt;tr>
+&lt;td>&lt;code>Charge&lt;/code>&lt;/td>
+&lt;td>Gedockt: an = 95 % oder mehr, langsames Blinken = 45 % oder mehr, schnelles Blinken = darunter; aus = nicht gedockt&lt;/td>
+&lt;/tr>
+&lt;tr>
+&lt;td>&lt;code>2hr&lt;/code> … &lt;code>8hr&lt;/code>&lt;/td>
+&lt;td>GPS-Balken: dunkel im Dock, alle schnell blinkend ohne Fix (oder mit reinem 2D/3D-Fix), alle langsam blinkend bei RTK-Float, an und nach Genauigkeit gefüllt bei RTK-Fix&lt;/td>
+&lt;/tr>
+&lt;tr>
+&lt;td>&lt;code>Mon&lt;/code> … &lt;code>Sun&lt;/code>&lt;/td>
+&lt;td>Akku-Balken: eine LED pro Stufe des Ladezustands; dunkel, solange der Ladezustand unbekannt ist&lt;/td>
+&lt;/tr>
+&lt;/tbody>
+&lt;/table>
+&lt;h2 id="tasten">Tasten&lt;/h2>
+&lt;p>Das mitgelieferte Profil belegt die Tasten so:&lt;/p>
+&lt;table>
+&lt;thead>
+&lt;tr>
+&lt;th>Taste&lt;/th>
+&lt;th>Aktion&lt;/th>
+&lt;/tr>
+&lt;/thead>
+&lt;tbody>
+&lt;tr>
+&lt;td>&lt;code>▶&lt;/code> (Play)&lt;/td>
+&lt;td>kurz: Mähen starten (Idle), pausieren (Mowing), fortsetzen (Paused); lang: Not-Aus quittieren&lt;/td>
+&lt;/tr>
+&lt;tr>
+&lt;td>&lt;code>Home&lt;/code>&lt;/td>
+&lt;td>kurz: Mähen abbrechen und heimfahren (Mowing, Paused)&lt;/td>
+&lt;/tr>
+&lt;tr>
+&lt;td>&lt;code>S1&lt;/code>&lt;/td>
+&lt;td>kurz: Mähen starten (Idle), pausieren (Mowing), fortsetzen (Paused)&lt;/td>
+&lt;/tr>
+&lt;tr>
+&lt;td>&lt;code>S2&lt;/code>&lt;/td>
+&lt;td>kurz: Mähen abbrechen und heimfahren (Mowing, Paused)&lt;/td>
+&lt;/tr>
+&lt;tr>
+&lt;td>&lt;code>Lock&lt;/code>&lt;/td>
+&lt;td>lang: Not-Aus quittieren&lt;/td>
+&lt;/tr>
+&lt;tr>
+&lt;td>&lt;code>Mon&lt;/code> / &lt;code>Tue&lt;/code>&lt;/td>
+&lt;td>Lautstärke hoch / runter, 5 % pro Druck&lt;/td>
+&lt;/tr>
+&lt;tr>
+&lt;td>&lt;code>Clock&lt;/code>, &lt;code>OK&lt;/code>, &lt;code>Wed&lt;/code> … &lt;code>Sun&lt;/code>&lt;/td>
+&lt;td>ohne Aktion im mitgelieferten Profil – frei für eigene Eingaben&lt;/td>
+&lt;/tr>
+&lt;/tbody>
+&lt;/table>
+&lt;p>Bei einem Stock-Panel sind &lt;code>▶&lt;/code> und &lt;code>Home&lt;/code> direkt auf der Carrierplatine verdrahtet (GPIO8/9,
+Carrierplatine ab v1.2.0) und tauchen nicht in den Tasten-Frames der seriellen Verbindung auf; bei
+einem Panel mit OpenMower-Firmware kommen sie über die serielle Leitung. Die Aktionen sind in beiden
+Fällen gleich.&lt;/p></description></item><item><title>Docs: Panel SA / SC-Typ</title><link>https://openmower.de/latest/de/docs/knowledge-base/operation/coverui/sa/</link><pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate><guid>https://openmower.de/latest/de/docs/knowledge-base/operation/coverui/sa/</guid><description>
+&lt;p>Das SA / SC / NX-Panel (SA 650 und die 9-Tasten-SA) hat die vier Mähzeit-Tasten &lt;code>4H&lt;/code>, &lt;code>6H&lt;/code>, &lt;code>8H&lt;/code>,
+&lt;code>10H&lt;/code>, die Tasten &lt;code>S1&lt;/code>, &lt;code>S2&lt;/code>, &lt;code>Home&lt;/code>, &lt;code>▶&lt;/code> und &lt;code>Lock&lt;/code> sowie elf LEDs. Die 10-Tasten-Variante hat
+zusätzlich eine &lt;code>Setup&lt;/code>-Taste (WLAN), die das Low Level noch nicht auswertet. Das Panel läuft sowohl
+mit der Original-Firmware von YardForce als auch mit der
+&lt;a href="https://github.com/ClemensElflein/CoverUI/blob/main/Firmware/CoverUI/YardForce/README.md" target="_blank" rel="noopener">OpenMower-Panel-Firmware&lt;/a>
+.&lt;/p>
+&lt;div class="td-card-deck card-deck mb-4">
+&lt;div class="td-card card mb-4">
+&lt;div class="card-body">
+&lt;h5 class="card-title">
+9 Tasten / 11 LEDs
+&lt;/h5>
+&lt;p class="card-text">
+&lt;img src="images/panel.jpg" alt="SA / SC-Panel, 9 Tasten / 11 LEDs">
+&lt;/p>
+&lt;/div>
+&lt;/div>
+&lt;div class="td-card card mb-4">
+&lt;div class="card-body">
+&lt;h5 class="card-title">
+10 Tasten / 12 LEDs
+&lt;/h5>
+&lt;p class="card-text">
+&lt;img src="images/panel_10btns.jpg" alt="SA / SC-Panel, 10 Tasten / 12 LEDs">
+&lt;/p>
+&lt;/div>
+&lt;/div>
+&lt;/div>
+&lt;h2 id="leds">LEDs&lt;/h2>
+&lt;table>
+&lt;thead>
+&lt;tr>
+&lt;th>LED&lt;/th>
+&lt;th>Bedeutung&lt;/th>
+&lt;/tr>
+&lt;/thead>
+&lt;tbody>
+&lt;tr>
+&lt;td>&lt;code>S1&lt;/code>&lt;/td>
+&lt;td>High-Level-Zustand: an = Idle, langsames Blinken = Autonomous (Mähen, Docken, Undocken), schnelles Blinken = Aufzeichnung, aus = ROS läuft nicht&lt;/td>
+&lt;/tr>
+&lt;tr>
+&lt;td>&lt;code>S2&lt;/code>&lt;/td>
+&lt;td>Unterzustand: langsames Blinken = Docken oder Aufzeichnen eines Hindernisses; schnelles Blinken = Undocken oder Aufzeichnen der Umrandung; aus = kein Unterzustand&lt;/td>
+&lt;/tr>
+&lt;tr>
+&lt;td>&lt;code>Lifted&lt;/code>&lt;/td>
+&lt;td>Not-Aus: schnelles Blinken = Stopptaste gedrückt, langsames Blinken = angehoben, gekippt oder Kollision, an = Not-Aus verriegelt (muss quittiert werden), aus = kein Not-Aus&lt;/td>
+&lt;/tr>
+&lt;tr>
+&lt;td>&lt;code>WLAN&lt;/code>&lt;/td>
+&lt;td>GPS-Qualität: an = schlechter als 15 cm oder kein Fix, schnelles Blinken = schlechter als 10 cm, langsames Blinken = schlechter als 5 cm, aus = 5 cm oder besser&lt;/td>
+&lt;/tr>
+&lt;tr>
+&lt;td>&lt;code>Battery&lt;/code>&lt;/td>
+&lt;td>An = Ladezustand unter 10 %&lt;/td>
+&lt;/tr>
+&lt;tr>
+&lt;td>&lt;code>Charge&lt;/code>&lt;/td>
+&lt;td>Gedockt: an = 95 % oder mehr, langsames Blinken = 45 % oder mehr, schnelles Blinken = darunter; aus = nicht gedockt&lt;/td>
+&lt;/tr>
+&lt;tr>
+&lt;td>&lt;code>4H&lt;/code> … &lt;code>10H&lt;/code>&lt;/td>
+&lt;td>GPS-Balken: dunkel im Dock, alle schnell blinkend ohne Fix (oder mit reinem 2D/3D-Fix), alle langsam blinkend bei RTK-Float, an und nach Genauigkeit gefüllt bei RTK-Fix&lt;/td>
+&lt;/tr>
+&lt;/tbody>
+&lt;/table>
+&lt;p>Das Panel hat keinen Akku-Balken und keine Ladezustands-LEDs, nur die &lt;code>Battery&lt;/code>-Warnung. Die LED
+&lt;code>Lock&lt;/code> wird nicht angesteuert.&lt;/p>
+&lt;h2 id="tasten">Tasten&lt;/h2>
+&lt;p>Das mitgelieferte Profil belegt die Tasten so:&lt;/p>
+&lt;table>
+&lt;thead>
+&lt;tr>
+&lt;th>Taste&lt;/th>
+&lt;th>Aktion&lt;/th>
+&lt;/tr>
+&lt;/thead>
+&lt;tbody>
+&lt;tr>
+&lt;td>&lt;code>▶&lt;/code> (Play)&lt;/td>
+&lt;td>kurz: Mähen starten (Idle), pausieren (Mowing), fortsetzen (Paused); lang: Not-Aus quittieren&lt;/td>
+&lt;/tr>
+&lt;tr>
+&lt;td>&lt;code>Home&lt;/code>&lt;/td>
+&lt;td>kurz: Mähen abbrechen und heimfahren (Mowing, Paused)&lt;/td>
+&lt;/tr>
+&lt;tr>
+&lt;td>&lt;code>S1&lt;/code>&lt;/td>
+&lt;td>kurz: Mähen starten (Idle), pausieren (Mowing), fortsetzen (Paused)&lt;/td>
+&lt;/tr>
+&lt;tr>
+&lt;td>&lt;code>S2&lt;/code>&lt;/td>
+&lt;td>kurz: Mähen abbrechen und heimfahren (Mowing, Paused)&lt;/td>
+&lt;/tr>
+&lt;tr>
+&lt;td>&lt;code>Lock&lt;/code>&lt;/td>
+&lt;td>lang: Not-Aus quittieren&lt;/td>
+&lt;/tr>
+&lt;tr>
+&lt;td>&lt;code>4H&lt;/code> / &lt;code>6H&lt;/code>&lt;/td>
+&lt;td>Lautstärke hoch / runter, 5 % pro Druck&lt;/td>
+&lt;/tr>
+&lt;tr>
+&lt;td>&lt;code>8H&lt;/code>, &lt;code>10H&lt;/code>, &lt;code>Setup&lt;/code>&lt;/td>
+&lt;td>ohne Aktion im mitgelieferten Profil – frei für eigene Eingaben&lt;/td>
+&lt;/tr>
+&lt;/tbody>
+&lt;/table>
+&lt;p>Bei einem Stock-Panel sind &lt;code>▶&lt;/code> und &lt;code>Home&lt;/code> direkt auf der Carrierplatine verdrahtet (GPIO8/9,
+Carrierplatine ab v1.2.0) und tauchen nicht in den Tasten-Frames der seriellen Verbindung auf; bei
+einem Panel mit OpenMower-Firmware kommen sie über die serielle Leitung. Die Aktionen sind in beiden
+Fällen gleich.&lt;/p></description></item><item><title>Docs: Panel SA 800 Pro</title><link>https://openmower.de/latest/de/docs/knowledge-base/operation/coverui/sa800pro/</link><pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate><guid>https://openmower.de/latest/de/docs/knowledge-base/operation/coverui/sa800pro/</guid><description>
+&lt;p>Das SA 800 Pro-Panel hat ein kleines LC-Display und sechs Tasten: &lt;code>Start&lt;/code>, &lt;code>Enter&lt;/code>, &lt;code>Home&lt;/code>, &lt;code>Back&lt;/code>
+sowie &lt;code>Up&lt;/code> / &lt;code>Down&lt;/code>. Es braucht die
+&lt;a href="https://github.com/ClemensElflein/CoverUI/blob/main/Firmware/CoverUI/YardForce/README.md" target="_blank" rel="noopener">OpenMower-Panel-Firmware&lt;/a>
+(die Original-Firmware des Panels wird nicht unterstützt).&lt;/p>
+&lt;figure>
+&lt;img src="https://openmower.de/latest/latest/de/docs/knowledge-base/operation/coverui/sa800pro/images/panel.jpg"
+alt="SA 800 Pro Panel"/> &lt;figcaption>
+&lt;p>SA 800 Pro Panel&lt;/p>
+&lt;/figcaption>
+&lt;/figure>
+&lt;h2 id="display">Display&lt;/h2>
+&lt;p>Statt LEDs zeigt das Panel die Zustände als Symbole, Text oder Progressbar auf dem Display:&lt;/p>
+&lt;table>
+&lt;thead>
+&lt;tr>
+&lt;th style="text-align:center">Element&lt;/th>
+&lt;th>Bedeutung&lt;/th>
+&lt;/tr>
+&lt;/thead>
+&lt;tbody>
+&lt;tr>
+&lt;td style="text-align:center">&lt;img src="images/brain-solid.svg" alt="ROS" width="30">&lt;/td>
+&lt;td>an = Idle, langsames Blinken = Autonomous (Mähen, Docken, Undocken), schnelles Blinken = Aufzeichnung, aus = ROS läuft nicht&lt;/td>
+&lt;/tr>
+&lt;tr>
+&lt;td style="text-align:center">&lt;img src="images/car-burst-solid.svg" alt="Emergency" width="40">&lt;/td>
+&lt;td>schnelles Blinken = Stopptaste gedrückt, langsames Blinken = angehoben, gekippt oder Kollision, an = Not-Aus verriegelt (muss quittiert werden), aus = kein Not-Aus&lt;/td>
+&lt;/tr>
+&lt;tr>
+&lt;td style="text-align:center">&lt;img src="images/satellite-dish-solid.svg" alt="ROS" width="30">&lt;/td>
+&lt;td>an = schlechter als 15 cm oder kein Fix, schnelles Blinken = schlechter als 10 cm, langsames Blinken = schlechter als 5 cm, aus = 5 cm oder besser&lt;/td>
+&lt;/tr>
+&lt;tr>
+&lt;td style="text-align:center">&lt;img src="images/car-battery-solid.svg" alt="ROS" width="30">&lt;/td>
+&lt;td>an = Ladezustand unter 10 %&lt;/td>
+&lt;/tr>
+&lt;tr>
+&lt;td style="text-align:center">&lt;img src="images/charging-station-solid.svg" alt="ROS" width="30">&lt;/td>
+&lt;td>gedockt: an = 95 % oder mehr, langsames Blinken = 45 % oder mehr, schnelles Blinken = darunter; aus = nicht gedockt&lt;/td>
+&lt;/tr>
+&lt;/tbody>
+&lt;/table>
+&lt;h2 id="tasten">Tasten&lt;/h2>
+&lt;table>
+&lt;thead>
+&lt;tr>
+&lt;th>Taste&lt;/th>
+&lt;th>Aktion&lt;/th>
+&lt;/tr>
+&lt;/thead>
+&lt;tbody>
+&lt;tr>
+&lt;td>&lt;code>Start&lt;/code>&lt;/td>
+&lt;td>kurz: Mähen starten (Idle), pausieren (Mowing), fortsetzen (Paused)&lt;/td>
+&lt;/tr>
+&lt;tr>
+&lt;td>&lt;code>Home&lt;/code>&lt;/td>
+&lt;td>kurz: Mähen abbrechen und heimfahren (Mowing, Paused)&lt;/td>
+&lt;/tr>
+&lt;tr>
+&lt;td>&lt;code>Enter&lt;/code>&lt;/td>
+&lt;td>lang: Not-Aus quittieren&lt;/td>
+&lt;/tr>
+&lt;tr>
+&lt;td>&lt;code>Up&lt;/code>/&lt;code>Down&lt;/code>&lt;/td>
+&lt;td>Lautstärke hoch / runter, 5 % pro Druck&lt;/td>
+&lt;/tr>
+&lt;/tbody>
+&lt;/table>
+&lt;div class="alert alert-info" role="alert">
+&lt;h4 class="alert-heading">Warum läuft beim Drücken ein Countdown?&lt;/h4>
+Um an die Cover UI zu kommen, musst du den Deckel öffnen – und der Deckel hängt am Not-Aus-Schalter,
+der dabei auslöst. Drückst du nun eine Taste für eine autonome Aktion (&lt;code>Start&lt;/code>, &lt;code>Home&lt;/code> oder
+&lt;code>Enter&lt;/code>), läuft im Display ein Countdown („Deckel schließen“). Erst wenn er abgelaufen ist, schickt
+das Panel das Quittieren des Not-Aus und die Taste selbst (z. B. &lt;code>Start&lt;/code>) an den Mäher – so bleibt
+Zeit, den Deckel wieder zu schließen, bevor er losfährt.
+&lt;/div></description></item><item><title>Docs: Sabo-Display</title><link>https://openmower.de/latest/de/docs/knowledge-base/operation/coverui/sabo/</link><pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate><guid>https://openmower.de/latest/de/docs/knowledge-base/operation/coverui/sabo/</guid><description>
+&lt;p>Die Sabo-Mäher haben ein Display: ein kleines LCD mit vier LEDs daneben. Die Tasten rund um das
+Display sind kontextabhängig, die LEDs zeigen immer dieselben Zustände.&lt;/p>
+&lt;div class="td-card-deck card-deck mb-4">
+&lt;div class="td-card card mb-4">
+&lt;div class="card-body">
+&lt;h5 class="card-title">
+Serie I
+&lt;/h5>
+&lt;p class="card-text">
+&lt;img src="images/panel_s1.jpg" alt="Sabo-Display, Serie I">
+&lt;/p>
+&lt;/div>
+&lt;/div>
+&lt;div class="td-card card mb-4">
+&lt;div class="card-body">
+&lt;h5 class="card-title">
+Serie II
+&lt;/h5>
+&lt;p class="card-text">
+&lt;img src="images/panel_s2.jpg" alt="Sabo-Display, Serie II">
+&lt;/p>
+&lt;/div>
+&lt;/div>
+&lt;/div>
+&lt;p>LCD Demo:&lt;/p>
+&lt;video controls preload="none" poster="images/lcd_demo_poster.jpg" style="width: 100%; max-width: 720px; border-radius: 4px;">
+&lt;source src="https://www.shbe.net/openmower/sabo/Sabo_LCD_20251212.mp4" type="video/mp4">
+Dein Browser kann das Video nicht abspielen – &lt;a href="https://www.shbe.net/openmower/sabo/Sabo_LCD_20251212.mp4">hier herunterladen&lt;/a>.
+&lt;/video>
+&lt;h2 id="leds">LEDs&lt;/h2>
+&lt;table>
+&lt;thead>
+&lt;tr>
+&lt;th>LED&lt;/th>
+&lt;th>Bedeutung&lt;/th>
+&lt;/tr>
+&lt;/thead>
+&lt;tbody>
+&lt;tr>
+&lt;td>Auto&lt;/td>
+&lt;td>&lt;img src="images/led-gn-on.gif" alt="grün, an"> Autonomous, &lt;img src="images/led-gn-blink-slow.gif" alt="grün, langsam blinkend"> „hängt herum“ wegen einer Pause oder eines Fehlers&lt;/td>
+&lt;/tr>
+&lt;tr>
+&lt;td>Driving/Mowing&lt;/td>
+&lt;td>&lt;img src="images/led-gn-on.gif" alt="grün, an"> Mähen oder Navigieren, &lt;img src="images/led-gn-blink-slow.gif" alt="grün, langsam blinkend"> pausiert&lt;/td>
+&lt;/tr>
+&lt;tr>
+&lt;td>House/Home&lt;/td>
+&lt;td>&lt;img src="images/led-gn-on.gif" alt="grün, an"> fährt zum Dock / nach Hause&lt;/td>
+&lt;/tr>
+&lt;tr>
+&lt;td>Start/Play&lt;/td>
+&lt;td>&lt;img src="images/led-rd-blink-fast.gif" alt="rot, schnell blinkend"> Not-Aus, &lt;img src="images/led-rd-blink-slow.gif" alt="rot, langsam blinkend"> wartet auf ROS&lt;br>&lt;img src="images/led-gn-on.gif" alt="grün, an"> gedockt und fertig geladen, &lt;img src="images/led-gn-blink-slow.gif" alt="grün, langsam blinkend"> gedockt und lädt, &lt;img src="images/led-gn-blink-fast.gif" alt="grün, schnell blinkend"> gedockt, aber kein oder defekter Akku&lt;/td>
+&lt;/tr>
+&lt;/tbody>
+&lt;/table>
+&lt;h2 id="tasten-rund-um-das-display">Tasten rund um das Display&lt;/h2>
+&lt;table>
+&lt;thead>
+&lt;tr>
+&lt;th>Taste&lt;/th>
+&lt;th>Hauptschirm&lt;/th>
+&lt;th>Menü&lt;/th>
+&lt;th>Einstellungen&lt;/th>
+&lt;/tr>
+&lt;/thead>
+&lt;tbody>
+&lt;tr>
+&lt;td>Up / Down&lt;/td>
+&lt;td>Lautstärke − / + (5-%-Schritte, Halten wiederholt)&lt;/td>
+&lt;td>vorheriger / nächster Eintrag&lt;/td>
+&lt;td>vorherige / nächste Einstellung&lt;/td>
+&lt;/tr>
+&lt;tr>
+&lt;td>Left/Right&lt;/td>
+&lt;td>–&lt;/td>
+&lt;td>–&lt;/td>
+&lt;td>Wert verringern / erhöhen&lt;/td>
+&lt;/tr>
+&lt;tr>
+&lt;td>OK&lt;/td>
+&lt;td>–&lt;/td>
+&lt;td>Eintrag öffnen&lt;/td>
+&lt;td>–&lt;/td>
+&lt;/tr>
+&lt;tr>
+&lt;td>Menu&lt;/td>
+&lt;td>Menü öffnen / schließen&lt;/td>
+&lt;td>Menü öffnen / schließen&lt;/td>
+&lt;td>Menü öffnen / schließen&lt;/td>
+&lt;/tr>
+&lt;tr>
+&lt;td>Back&lt;/td>
+&lt;td>Menü schließen&lt;/td>
+&lt;td>Menü schließen&lt;/td>
+&lt;td>Speichern &amp;amp; schließen&lt;/td>
+&lt;/tr>
+&lt;/tbody>
+&lt;/table>
+&lt;h2 id="tasten">Tasten&lt;/h2>
+&lt;p>Die übrigen Tasten gibt es jeweils nur auf einer der beiden Serien.&lt;/p>
+&lt;p>Im Idle:&lt;/p>
+&lt;table>
+&lt;thead>
+&lt;tr>
+&lt;th>Taste&lt;/th>
+&lt;th style="text-align:center">Serie I&lt;/th>
+&lt;th style="text-align:center">Serie II&lt;/th>
+&lt;th>Kurzer Druck&lt;/th>
+&lt;th>Langer Druck (≥ 0,5 s)&lt;/th>
+&lt;/tr>
+&lt;/thead>
+&lt;tbody>
+&lt;tr>
+&lt;td>Driving/Mowing&lt;/td>
+&lt;td style="text-align:center">–&lt;/td>
+&lt;td style="text-align:center">✓&lt;/td>
+&lt;td>Mähen starten&lt;/td>
+&lt;td>&lt;/td>
+&lt;/tr>
+&lt;tr>
+&lt;td>Start/Play&lt;/td>
+&lt;td style="text-align:center">✓&lt;/td>
+&lt;td style="text-align:center">✓&lt;/td>
+&lt;td>Mähen starten&lt;/td>
+&lt;td>Not-Aus quittieren&lt;/td>
+&lt;/tr>
+&lt;/tbody>
+&lt;/table>
+&lt;p>In jedem Autonomous-Modus (Mähen, Docken, …):&lt;/p>
+&lt;table>
+&lt;thead>
+&lt;tr>
+&lt;th>Taste&lt;/th>
+&lt;th style="text-align:center">Serie I&lt;/th>
+&lt;th style="text-align:center">Serie II&lt;/th>
+&lt;th>Kurzer Druck&lt;/th>
+&lt;th>Langer Druck (≥ 0,5 s)&lt;/th>
+&lt;/tr>
+&lt;/thead>
+&lt;tbody>
+&lt;tr>
+&lt;td>Driving/Mowing&lt;/td>
+&lt;td style="text-align:center">–&lt;/td>
+&lt;td style="text-align:center">✓&lt;/td>
+&lt;td>Pfad überspringen&lt;/td>
+&lt;td>Fläche überspringen&lt;/td>
+&lt;/tr>
+&lt;tr>
+&lt;td>House/Home&lt;/td>
+&lt;td style="text-align:center">–&lt;/td>
+&lt;td style="text-align:center">✓&lt;/td>
+&lt;td>Heim / ins Dock fahren&lt;/td>
+&lt;td>&lt;/td>
+&lt;/tr>
+&lt;tr>
+&lt;td>Select (links)&lt;/td>
+&lt;td style="text-align:center">✓&lt;/td>
+&lt;td style="text-align:center">–&lt;/td>
+&lt;td>Pfad überspringen&lt;/td>
+&lt;td>Fläche überspringen&lt;/td>
+&lt;/tr>
+&lt;tr>
+&lt;td>Start/Play&lt;/td>
+&lt;td style="text-align:center">✓&lt;/td>
+&lt;td style="text-align:center">✓&lt;/td>
+&lt;td>Mähen pausieren / fortsetzen&lt;/td>
+&lt;td>Not-Aus quittieren&lt;/td>
+&lt;/tr>
+&lt;/tbody>
+&lt;/table></description></item><item><title>Docs: Hostnamen ändern</title><link>https://openmower.de/latest/de/docs/knowledge-base/maintenance/change-hostname/</link><pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate><guid>https://openmower.de/latest/de/docs/knowledge-base/maintenance/change-hostname/</guid><description>
 &lt;p>Mit &lt;code>raspi-config&lt;/code> lässt sich der Hostname einfach ändern:&lt;/p>
 &lt;ul>
 &lt;li>&lt;strong>Führe aus:&lt;/strong> &lt;code>sudo raspi-config&lt;/code>&lt;/li>
@@ -4793,9 +5273,9 @@ title="A Abdeckung schließen">
 &lt;/ul></description></item><item><title>Docs: Fehlerbehebung: Ungültige Roboter-Firmware</title><link>https://openmower.de/latest/de/docs/troubleshooting/robot-firmware/</link><pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate><guid>https://openmower.de/latest/de/docs/troubleshooting/robot-firmware/</guid><description>
 &lt;p>Die Firmware gibt wiederholt folgenden Fehler aus und die Status-LED blinkt rot:&lt;/p>
 &lt;div class="highlight">&lt;pre tabindex="0" style="background-color:#f8f8f8;-moz-tab-size:4;-o-tab-size:4;tab-size:4;">&lt;code class="language-text" data-lang="text">&lt;span style="display:flex;">&lt;span>Robot firmware &amp;#39;&amp;lt;name&amp;gt;&amp;#39; invalid for this hardware...
-&lt;/span>&lt;/span>&lt;/code>&lt;/pre>&lt;/div>&lt;p>Das bedeutet, dass der Wert von &lt;code>board:&lt;/code> in deiner &lt;code>mower_params.yaml&lt;/code> nicht zum
-tatsächlich eingebauten Mainboard passt. Die Firmware lehnt den Namen ab und wartet
-weiter auf einen gültigen Wert.&lt;/p>
+&lt;/span>&lt;/span>&lt;/code>&lt;/pre>&lt;/div>&lt;p>Das bedeutet, dass der Wert von &lt;code>board:&lt;/code> in deiner &lt;code>mower_params.yaml&lt;/code> nicht zur
+tatsächlich eingebauten Board-Variante passt. Die Firmware lehnt den Namen ab und
+wartet weiter auf einen gültigen Wert.&lt;/p>
 &lt;h2 id="lösung">Lösung&lt;/h2>
 &lt;ul class="nav nav-tabs" id="tabs-0" role="tablist">
 &lt;li class="nav-item">
@@ -4818,9 +5298,9 @@ id="tabs-00-00" role="tabpanel" aria-labelled-by="tabs-00-00-tab">
 &lt;p>Öffne die ROS-Konfiguration. Dadurch wird &lt;code>mower_params.yaml&lt;/code> geöffnet:&lt;/p>
 &lt;div class="highlight">&lt;pre tabindex="0" style="background-color:#f8f8f8;-moz-tab-size:4;-o-tab-size:4;tab-size:4;">&lt;code class="language-bash" data-lang="bash">&lt;span style="display:flex;">&lt;span>openmower configure ros
 &lt;/span>&lt;/span>&lt;/code>&lt;/pre>&lt;/div>&lt;br>
-&lt;p>Trage unter &lt;code>ll:&lt;/code> bei &lt;code>board:&lt;/code> den Platinentyp ein, der zu deiner Hardware passt:&lt;/p>
+&lt;p>Trage unter &lt;code>ll:&lt;/code> bei &lt;code>board:&lt;/code> die Variante ein, die zu deiner Hardware passt:&lt;/p>
 &lt;div class="highlight">&lt;pre tabindex="0" style="background-color:#f8f8f8;-moz-tab-size:4;-o-tab-size:4;tab-size:4;">&lt;code class="language-yaml" data-lang="yaml">&lt;span style="display:flex;">&lt;span>&lt;span style="color:#204a87;font-weight:bold">ll&lt;/span>&lt;span style="color:#000;font-weight:bold">:&lt;/span>&lt;span style="color:#f8f8f8;text-decoration:underline">
-&lt;/span>&lt;/span>&lt;/span>&lt;span style="display:flex;">&lt;span>&lt;span style="color:#f8f8f8;text-decoration:underline"> &lt;/span>&lt;span style="color:#204a87;font-weight:bold">board&lt;/span>&lt;span style="color:#000;font-weight:bold">:&lt;/span>&lt;span style="color:#f8f8f8;text-decoration:underline"> &lt;/span>&lt;span style="color:#4e9a06">&amp;#34;YardForce&amp;#34;&lt;/span>&lt;span style="color:#f8f8f8;text-decoration:underline">
+&lt;/span>&lt;/span>&lt;/span>&lt;span style="display:flex;">&lt;span>&lt;span style="color:#f8f8f8;text-decoration:underline"> &lt;/span>&lt;span style="color:#204a87;font-weight:bold">board&lt;/span>&lt;span style="color:#000;font-weight:bold">:&lt;/span>&lt;span style="color:#f8f8f8;text-decoration:underline"> &lt;/span>&lt;span style="color:#4e9a06">&amp;#34;Worx&amp;#34;&lt;/span>&lt;span style="color:#f8f8f8;text-decoration:underline">
 &lt;/span>&lt;/span>&lt;/span>&lt;/code>&lt;/pre>&lt;/div>&lt;br>
 &lt;p>Nach dem Speichern startet OpenMower automatisch neu. Die Status-LED sollte
 anschließend grün leuchten.&lt;/p>
@@ -4843,23 +5323,46 @@ neu gestartet. Übernimm die Änderung deshalb mit:&lt;/p>
 .&lt;/p>
 &lt;/div>
 &lt;/div>
-&lt;h2 id="gültige-platinentypen">Gültige Platinentypen&lt;/h2>
+&lt;h2 id="automatisch-erkannt---keine-einstellung-nötig">Automatisch erkannt - keine Einstellung nötig&lt;/h2>
+&lt;p>Diese Boardvarianten erkennt die Firmware beim Start an der Hardware selbst,
+&lt;code>board:&lt;/code> wird dafür ignoriert:&lt;/p>
 &lt;table>
 &lt;thead>
 &lt;tr>
-&lt;th>Platinentyp&lt;/th>
-&lt;th>Hardware&lt;/th>
+&lt;th>Boardvariante&lt;/th>
+&lt;th>Erkannt über&lt;/th>
 &lt;/tr>
 &lt;/thead>
 &lt;tbody>
 &lt;tr>
+&lt;td>&lt;code>Sabo&lt;/code>&lt;/td>
+&lt;td>EEPROM auf der Trägerplatine&lt;/td>
+&lt;/tr>
+&lt;tr>
+&lt;td>&lt;code>xBot&lt;/code>&lt;/td>
+&lt;td>EEPROM auf der Trägerplatine&lt;/td>
+&lt;/tr>
+&lt;tr>
 &lt;td>&lt;code>YardForce&lt;/code>&lt;/td>
-&lt;td>Standard-YardForce-Platine&lt;/td>
+&lt;td>EEPROM sowie Mähmotor-ESC auf UARTD2 antwortet ohne YFR4-Protokoll&lt;/td>
 &lt;/tr>
 &lt;tr>
 &lt;td>&lt;code>YardForce-V4&lt;/code>&lt;/td>
-&lt;td>YardForce-Platine mit YFR4-xESC (alter Rev.4-Mähmotor)&lt;/td>
+&lt;td>EEPROM sowie Mähmotor-ESC auf UARTD2 antwortet mit YFR4-Protokoll&lt;/td>
 &lt;/tr>
+&lt;/tbody>
+&lt;/table>
+&lt;h2 id="diese-boards-brauchen-den-wert">Diese Boards brauchen den Wert&lt;/h2>
+&lt;p>Bei diesen Boards wartet die Firmware, bis ein passender Name ankommt - daher
+kommt der Fehler „Robot firmware &amp;hellip; invalid for this hardware“:&lt;/p>
+&lt;table>
+&lt;thead>
+&lt;tr>
+&lt;th>Boardvariante&lt;/th>
+&lt;th>Hardware&lt;/th>
+&lt;/tr>
+&lt;/thead>
+&lt;tbody>
 &lt;tr>
 &lt;td>&lt;code>Universal-5S&lt;/code>&lt;/td>
 &lt;td>Universal-Board mit 5S-Akku&lt;/td>
@@ -4887,6 +5390,9 @@ neu gestartet. Übernimm die Änderung deshalb mit:&lt;/p>
 &lt;/tbody>
 &lt;/table>
 &lt;p>Der Wert muss exakt übereinstimmen, einschließlich Groß- und Kleinschreibung.&lt;/p>
+&lt;p>Der Wert ist die Boardvariante, nicht zwingend die Platine: &lt;code>Universal-5S&lt;/code>/&lt;code>7S&lt;/code>/&lt;code>8S&lt;/code>
+sind dasselbe Universal-Board mit einem anderen Akku, &lt;code>Worx&lt;/code>, &lt;code>Lyfco-E1600&lt;/code> und
+&lt;code>Husq310MKII&lt;/code> dasselbe Board mit anderem Gehäuse und anderer UI.&lt;/p>
 &lt;p>Die Standardvorlage mit allen gültigen Werten findest du im OpenMowerOS-Repository:
 &lt;a href="https://github.com/ClemensElflein/OpenMowerOS/blob/main/stage-openmower/40-openmower/files/home/openmower/params/mower_params.yaml" target="_blank" rel="noopener">mower_params.yaml&lt;/a>
 .&lt;/p></description></item></channel></rss>

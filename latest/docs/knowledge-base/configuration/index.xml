@@ -819,9 +819,10 @@ definition reaches the mower without any manual step.&lt;/li>
 &lt;/span>&lt;/span>&lt;/span>&lt;span style="display:flex;">&lt;span>&lt;span style="color:#f8f8f8;text-decoration:underline"> &lt;/span>&lt;span style="color:#8f5902;font-style:italic">#&lt;/span>&lt;span style="color:#f8f8f8;text-decoration:underline">
 &lt;/span>&lt;/span>&lt;/span>&lt;span style="display:flex;">&lt;span>&lt;span style="color:#f8f8f8;text-decoration:underline"> &lt;/span>&lt;span style="color:#8f5902;font-style:italic"># HW v2 only&lt;/span>&lt;span style="color:#f8f8f8;text-decoration:underline">
 &lt;/span>&lt;/span>&lt;/span>&lt;span style="display:flex;">&lt;span>&lt;span style="color:#f8f8f8;text-decoration:underline"> &lt;/span>&lt;span style="color:#8f5902;font-style:italic">#&lt;/span>&lt;span style="color:#f8f8f8;text-decoration:underline">
-&lt;/span>&lt;/span>&lt;/span>&lt;span style="display:flex;">&lt;span>&lt;span style="color:#f8f8f8;text-decoration:underline"> &lt;/span>&lt;span style="color:#8f5902;font-style:italic"># Set to true on boards with a sound amplifier/speaker, will call `soundctl sync` on startup&lt;/span>&lt;span style="color:#f8f8f8;text-decoration:underline">
+&lt;/span>&lt;/span>&lt;/span>&lt;span style="display:flex;">&lt;span>&lt;span style="color:#f8f8f8;text-decoration:underline"> &lt;/span>&lt;span style="color:#8f5902;font-style:italic"># Set to true on boards with a sound amplifier and an attached speaker&lt;/span>&lt;span style="color:#f8f8f8;text-decoration:underline">
+&lt;/span>&lt;/span>&lt;/span>&lt;span style="display:flex;">&lt;span>&lt;span style="color:#f8f8f8;text-decoration:underline"> &lt;/span>&lt;span style="color:#8f5902;font-style:italic"># (e.g. YardForce or Sabo, but NOT Universal); calls `soundctl sync` on startup.&lt;/span>&lt;span style="color:#f8f8f8;text-decoration:underline">
 &lt;/span>&lt;/span>&lt;/span>&lt;span style="display:flex;">&lt;span>&lt;span style="color:#f8f8f8;text-decoration:underline"> &lt;/span>&lt;span style="color:#204a87;font-weight:bold">enabled&lt;/span>&lt;span style="color:#000;font-weight:bold">:&lt;/span>&lt;span style="color:#f8f8f8;text-decoration:underline"> &lt;/span>&lt;span style="color:#204a87;font-weight:bold">true&lt;/span>&lt;span style="color:#f8f8f8;text-decoration:underline">
-&lt;/span>&lt;/span>&lt;/span>&lt;span style="display:flex;">&lt;span>&lt;span style="color:#f8f8f8;text-decoration:underline"> &lt;/span>&lt;span style="color:#8f5902;font-style:italic"># Currently available sound languages: en, de, fr, nl, pl, sv.&lt;/span>&lt;span style="color:#f8f8f8;text-decoration:underline">
+&lt;/span>&lt;/span>&lt;/span>&lt;span style="display:flex;">&lt;span>&lt;span style="color:#f8f8f8;text-decoration:underline"> &lt;/span>&lt;span style="color:#8f5902;font-style:italic"># Currently available sound languages: cs, da, de, en, es, fi, fr, it, lt, nl, no, pl, sv.&lt;/span>&lt;span style="color:#f8f8f8;text-decoration:underline">
 &lt;/span>&lt;/span>&lt;/span>&lt;span style="display:flex;">&lt;span>&lt;span style="color:#f8f8f8;text-decoration:underline"> &lt;/span>&lt;span style="color:#204a87;font-weight:bold">config_file&lt;/span>&lt;span style="color:#000;font-weight:bold">:&lt;/span>&lt;span style="color:#f8f8f8;text-decoration:underline"> &lt;/span>&lt;span style="color:#4e9a06">&amp;#34;/opt/open_mower_ros/src/open_mower/params/sounds_en.yaml&amp;#34;&lt;/span>&lt;span style="color:#f8f8f8;text-decoration:underline">
 &lt;/span>&lt;/span>&lt;/span>&lt;span style="display:flex;">&lt;span>&lt;span style="color:#f8f8f8;text-decoration:underline"> &lt;/span>&lt;span style="color:#8f5902;font-style:italic">#&lt;/span>&lt;span style="color:#f8f8f8;text-decoration:underline">
 &lt;/span>&lt;/span>&lt;/span>&lt;span style="display:flex;">&lt;span>&lt;span style="color:#f8f8f8;text-decoration:underline"> &lt;/span>&lt;span style="color:#8f5902;font-style:italic"># HW v1 only&lt;/span>&lt;span style="color:#f8f8f8;text-decoration:underline">
@@ -841,7 +842,7 @@ definition reaches the mower without any manual step.&lt;/li>
 &lt;/tr>
 &lt;tr>
 &lt;td>&lt;code>config_file&lt;/code>&lt;/td>
-&lt;td>The definition to use, &lt;strong>v2 only&lt;/strong>. Point it at the file of the language you want - &lt;code>en&lt;/code>, &lt;code>de&lt;/code>, &lt;code>fr&lt;/code>, &lt;code>nl&lt;/code>, &lt;code>pl&lt;/code> or &lt;code>sv&lt;/code>. A copy you keep in &lt;code>/data/sounds/&lt;/code> also works (and survives an image update, as long as that overlay is mounted).&lt;/td>
+&lt;td>The definition to use, &lt;strong>v2 only&lt;/strong>. Point it at the file of the language you want - &lt;code>cs&lt;/code>, &lt;code>da&lt;/code>, &lt;code>de&lt;/code>, &lt;code>en&lt;/code>, &lt;code>es&lt;/code>, &lt;code>fi&lt;/code>, &lt;code>fr&lt;/code>, &lt;code>it&lt;/code>, &lt;code>lt&lt;/code>, &lt;code>nl&lt;/code>, &lt;code>no&lt;/code>, &lt;code>pl&lt;/code> or &lt;code>sv&lt;/code>. A copy you keep in &lt;code>/data/sounds/&lt;/code> also works (and survives an image update, as long as that overlay is mounted).&lt;/td>
 &lt;/tr>
 &lt;tr>
 &lt;td>&lt;code>volume&lt;/code>&lt;/td>
@@ -853,6 +854,16 @@ definition reaches the mower without any manual step.&lt;/li>
 &lt;/tr>
 &lt;/tbody>
 &lt;/table>
+&lt;div class="alert alert-info" role="alert">
+&lt;h4 class="alert-heading">Changing the volume on the mower&lt;/h4>
+The volume keys of the panel change the master volume: &lt;strong>Up/Down&lt;/strong> on the
+Sabo and the SA 800 Pro, &lt;strong>Mon/Tue&lt;/strong> on the Classic 500 and &lt;strong>4H/6H&lt;/strong> on the SA
+type panels (5 % steps). The low level stores that value, and with &lt;code>volume: -1&lt;/code>
+it is what survives a restart; a configured &lt;code>0&lt;/code>..&lt;code>100&lt;/code> overrides it on every
+high-level start. The keys are listed under
+&lt;a href="https://openmower.de/latest/latest/docs/knowledge-base/operation/coverui/">Cover UI&lt;/a>
+.
+&lt;/div>
 &lt;div class="alert alert-info" role="alert">
 &lt;h4 class="alert-heading">Where the definitions live&lt;/h4>
 The shipped definitions are inside the image at
