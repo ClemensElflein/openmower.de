@@ -1,4 +1,38 @@
-<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom"><channel><title>OpenMower — Open Source RTK GPS Robotic Mower – OpenMower — Open Source RTK GPS Robotic Mower</title><link>https://openmower.de/latest/</link><description>Recent content on OpenMower — Open Source RTK GPS Robotic Mower</description><generator>Hugo -- gohugo.io</generator><language>en</language><atom:link href="https://openmower.de/latest/index.xml" rel="self" type="application/rss+xml"/><item><title>Updates: OpenMower ROS v1.2.0</title><link>https://openmower.de/latest/updates/ros-v1-2-0/</link><pubDate>Wed, 13 May 2026 00:00:00 +0000</pubDate><guid>https://openmower.de/latest/updates/ros-v1-2-0/</guid><description>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom"><channel><title>OpenMower — Open Source RTK GPS Robotic Mower – OpenMower — Open Source RTK GPS Robotic Mower</title><link>https://openmower.de/latest/</link><description>Recent content on OpenMower — Open Source RTK GPS Robotic Mower</description><generator>Hugo -- gohugo.io</generator><language>en</language><atom:link href="https://openmower.de/latest/index.xml" rel="self" type="application/rss+xml"/><item><title>Updates: OpenMower v1.6.0</title><link>https://openmower.de/latest/updates/openmower-v1-6-0/</link><pubDate>Mon, 14 Dec 2026 00:00:00 +0000</pubDate><guid>https://openmower.de/latest/updates/openmower-v1-6-0/</guid><description>
+&lt;p>&lt;a href="https://github.com/ClemensElflein/open_mower_ros/releases/tag/v1.6.0" target="_blank" rel="noopener">ROS v1.6.0&lt;/a>
+and &lt;a href="https://github.com/xtech/fw-openmower-v2/releases/tag/v1.6.0" target="_blank" rel="noopener">firmware v1.6.0&lt;/a>
+are out. The minor versions of firmware and ROS belong together: firmware v1.6.x is meant for ROS v1.6.x, so update both.&lt;/p>
+&lt;h3 id="stock-yardforce-cover-ui-panels">Stock YardForce Cover UI panels&lt;/h3>
+&lt;p>The CoverUI driver now speaks the original YardForce mainboard protocol, so an &lt;em>unmodified&lt;/em> OEM panel (16 pin IDC, carrier board v1.2.0 or newer) works without reflashing it. Protocol, panel family and panel model are detected at runtime — there is nothing to configure. After a link loss the detection runs again, so a swapped panel is picked up without a reboot.&lt;/p>
+&lt;ul>
+&lt;li>&lt;strong>No &lt;code>protocol&lt;/code> entry any more&lt;/strong> — a &lt;code>yf_cover_ui&lt;/code> entry &lt;code>id: protocol&lt;/code> in &lt;code>inputs.yaml&lt;/code> is now ignored (the rest of the section still loads) and rejected by the firmware, so drop it from custom configurations.&lt;/li>
+&lt;li>&lt;strong>New profiles&lt;/strong> — the YardForce SA 650 and SA 800 Pro come with a complete Cover UI configuration, including the hour/setup keys of modified RM-ECOW panels. The stock panel profiles add the Play/Home keys on GPIO8/9, because OEM panels wire them straight to the carrier board.&lt;/li>
+&lt;li>&lt;strong>Volume keys&lt;/strong> — &lt;code>Mon&lt;/code>/&lt;code>Tue&lt;/code> on the Classic 500 and &lt;code>4H&lt;/code>/&lt;code>6H&lt;/code> on the SA type panels step the master volume.&lt;/li>
+&lt;li>&lt;strong>Reference&lt;/strong> — the new &lt;a href="https://openmower.de/latest/latest/docs/knowledge-base/operation/coverui/">Cover UI&lt;/a>
+section describes every LED and every key of the Classic 500, SA 650, SA 800 Pro and the Sabo display.&lt;/li>
+&lt;/ul>
+&lt;h3 id="state-of-charge-from-the-firmware">State of charge from the firmware&lt;/h3>
+&lt;p>&lt;code>Power.battery_pct&lt;/code> is now the low level&amp;rsquo;s own estimate from the charger measurement, instead of a voltage the high level re-derived from stale charger data. The firmware learns &amp;ldquo;full&amp;rdquo; at the end of every charge and reports &lt;code>NaN&lt;/code> whenever the estimate is not available, so the panel keeps its last value instead of jumping. &lt;code>mower_logic&lt;/code> prefers the firmware value and only falls back to a voltage estimate when there is none.&lt;/p>
+&lt;p>A missing battery pack is reported as &lt;code>NO_BATTERY&lt;/code> instead of a charge state that flapped every second: no charge announcements without a pack, and the Sabo main screen stops showing the bulk capacitor voltage.&lt;/p>
+&lt;h3 id="sound">Sound&lt;/h3>
+&lt;ul>
+&lt;li>&lt;strong>Low-level master volume&lt;/strong> — the firmware owns the master volume (stored on the mower, works without ROS). The Sabo display shows a toast while changing it, and the volume keys of the panel step in 5 % increments.&lt;/li>
+&lt;li>&lt;strong>More languages&lt;/strong> — Danish, Norwegian, Czech, Lithuanian, Spanish, Italian and Finnish sound definitions.&lt;/li>
+&lt;li>&lt;strong>Station announcement&lt;/strong> — &amp;ldquo;charging station reached&amp;rdquo; follows the dock contact, so a top-up charge in the dock no longer repeats it. The full pack is still announced when the charge ends.&lt;/li>
+&lt;/ul>
+&lt;h3 id="yardforce-platform-detection">YardForce platform detection&lt;/h3>
+&lt;p>The firmware detects its variant at boot: Sabo and xBot from the carrier EEPROM, YardForce V4 from the YFR4 status frames on the mower ESC UART (silence means the VESC variant). This fixes a &lt;code>YardForce&lt;/code> board that booted with the wrong mower driver and stayed in &lt;code>SERVICE_NOT_READY&lt;/code>. The variant is reported over the new &lt;code>GetRobotVariant&lt;/code> RPC and logged by ROS once per connection (&lt;code>Low level robot variant: YardForce-V4&lt;/code>).&lt;/p>
+&lt;p>From carrier board v1.2.1 on, the ADC scaling comes from the hardware version and the software EMA filter is off — the board&amp;rsquo;s RC filter makes it obsolete.&lt;/p>
+&lt;h3 id="520-mhz-for-ecc-ram">520 MHz for ECC RAM&lt;/h3>
+&lt;p>The STM32H723 clock tree runs at 520 MHz now (HCLK 260 MHz, PCLK 130 MHz) instead of 550 MHz. The lower clock gives the ECC-protected RAM the margin it needs to run safely. I2C timing and the mower PWM frequency were adapted to the new clock tree.&lt;/p>
+&lt;h3 id="fixes--internals">Fixes &amp;amp; internals&lt;/h3>
+&lt;ul>
+&lt;li>&lt;strong>ESC diagnostics&lt;/strong> — an unresponsive mower or drive ESC is now logged (rate limited) instead of only showing up as a sticky emergency, and the ESC status values are typed enums on both sides.&lt;/li>
+&lt;li>&lt;strong>Removed&lt;/strong> — the retired unsafe bootloader image is gone from the tree, so a build no longer produces the legacy combined image.&lt;/li>
+&lt;/ul>
+&lt;p>&lt;strong>Changelogs:&lt;/strong> &lt;a href="https://github.com/ClemensElflein/open_mower_ros/compare/v1.5.0...v1.6.0" target="_blank" rel="noopener">ROS v1.5.0 → v1.6.0&lt;/a>
+· &lt;a href="https://github.com/xtech/fw-openmower-v2/compare/v1.5.0...v1.6.0" target="_blank" rel="noopener">firmware v1.5.0 → v1.6.0&lt;/a>
+&lt;/p></description></item><item><title>Updates: OpenMower ROS v1.2.0</title><link>https://openmower.de/latest/updates/ros-v1-2-0/</link><pubDate>Wed, 13 May 2026 00:00:00 +0000</pubDate><guid>https://openmower.de/latest/updates/ros-v1-2-0/</guid><description>
 &lt;p>&lt;a href="https://github.com/ClemensElflein/open_mower_ros/releases/tag/v1.2.0" target="_blank" rel="noopener">v1.2.0&lt;/a>
 brings per-area configuration overrides, a batch of v2 hardware improvements, and a handful of reliability fixes.&lt;/p>
 &lt;h3 id="area-overrides-for-various-settings">Area Overrides for Various Settings&lt;/h3>

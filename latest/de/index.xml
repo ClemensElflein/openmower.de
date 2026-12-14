@@ -1,4 +1,38 @@
-<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom"><channel><title>OpenMower — Open-Source-Mähroboter mit RTK-GPS – OpenMower — Open-Source-Mähroboter mit RTK-GPS</title><link>https://openmower.de/latest/de/</link><description>Recent content on OpenMower — Open-Source-Mähroboter mit RTK-GPS</description><generator>Hugo -- gohugo.io</generator><language>de</language><atom:link href="https://openmower.de/latest/de/index.xml" rel="self" type="application/rss+xml"/><item><title>Updates: OpenMower ROS v1.2.0</title><link>https://openmower.de/latest/de/updates/ros-v1-2-0/</link><pubDate>Wed, 13 May 2026 00:00:00 +0000</pubDate><guid>https://openmower.de/latest/de/updates/ros-v1-2-0/</guid><description>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom"><channel><title>OpenMower — Open-Source-Mähroboter mit RTK-GPS – OpenMower — Open-Source-Mähroboter mit RTK-GPS</title><link>https://openmower.de/latest/de/</link><description>Recent content on OpenMower — Open-Source-Mähroboter mit RTK-GPS</description><generator>Hugo -- gohugo.io</generator><language>de</language><atom:link href="https://openmower.de/latest/de/index.xml" rel="self" type="application/rss+xml"/><item><title>Updates: OpenMower v1.6.0</title><link>https://openmower.de/latest/de/updates/openmower-v1-6-0/</link><pubDate>Mon, 14 Dec 2026 00:00:00 +0000</pubDate><guid>https://openmower.de/latest/de/updates/openmower-v1-6-0/</guid><description>
+&lt;p>&lt;a href="https://github.com/ClemensElflein/open_mower_ros/releases/tag/v1.6.0" target="_blank" rel="noopener">ROS v1.6.0&lt;/a>
+und &lt;a href="https://github.com/xtech/fw-openmower-v2/releases/tag/v1.6.0" target="_blank" rel="noopener">Firmware v1.6.0&lt;/a>
+sind da. Die Minor-Versionen von Firmware und ROS gehören zusammen: Firmware v1.6.x ist für ROS v1.6.x gedacht, also beides aktualisieren.&lt;/p>
+&lt;h3 id="cover-ui-panels">Stock-Cover-UI-Panels von YardForce&lt;/h3>
+&lt;p>Der CoverUI-Treiber spricht jetzt das Original-Protokoll der YardForce-Hauptplatine. Ein &lt;em>unverändertes&lt;/em> OEM-Panel (16-poliger IDC, Trägerplatine ab v1.2.0) funktioniert damit ohne Neuflashen. Protokoll, Panel-Familie und Panel-Modell werden zur Laufzeit erkannt – zu konfigurieren gibt es nichts. Nach einem Verbindungsverlust läuft die Erkennung erneut, ein getauschtes Panel wird also ohne Neustart erkannt.&lt;/p>
+&lt;ul>
+&lt;li>&lt;strong>Kein &lt;code>protocol&lt;/code>-Eintrag mehr&lt;/strong> – ein &lt;code>yf_cover_ui&lt;/code>-Eintrag &lt;code>id: protocol&lt;/code> in der &lt;code>inputs.yaml&lt;/code> wird ignoriert (der Rest des Abschnitts wird weiter geladen) und von der Firmware abgelehnt. In eigenen Konfigurationen also entfernen.&lt;/li>
+&lt;li>&lt;strong>Neue Profile&lt;/strong> – YardForce SA 650 und SA 800 Pro kommen mit vollständiger Cover-UI-Konfiguration, inklusive der Stunden-/Setup-Tasten modifizierter RM-ECOW-Panels. Die Stock-Panel-Profile ergänzen die Play-/Home-Tasten auf GPIO8/9, weil OEM-Panels sie direkt auf die Trägerplatine führen.&lt;/li>
+&lt;li>&lt;strong>Lautstärketasten&lt;/strong> – &lt;code>Mon&lt;/code>/&lt;code>Tue&lt;/code> beim Classic 500 und &lt;code>4H&lt;/code>/&lt;code>6H&lt;/code> beim SA-Typ stellen die Gesamtlautstärke.&lt;/li>
+&lt;li>&lt;strong>Referenz&lt;/strong> – der neue Abschnitt &lt;a href="https://openmower.de/latest/latest/de/docs/knowledge-base/operation/coverui/">Cover UI&lt;/a>
+beschreibt jede LED und jede Taste des Classic 500, SA 650, SA 800 Pro und des Sabo-Displays.&lt;/li>
+&lt;/ul>
+&lt;h3 id="ladezustand-aus-der-firmware">Ladezustand aus der Firmware&lt;/h3>
+&lt;p>&lt;code>Power.battery_pct&lt;/code> ist jetzt die eigene Schätzung des Low Levels aus der Charger-Messung – statt einer Spannung, die das High Level aus veralteten Charger-Daten neu berechnet hat. Die Firmware lernt „voll&amp;quot; am Ende jedes Ladevorgangs und meldet &lt;code>NaN&lt;/code>, sobald die Schätzung nicht verfügbar ist; das Panel behält dann seinen letzten Wert, statt zu springen. &lt;code>mower_logic&lt;/code> bevorzugt den Wert der Firmware und fällt nur ohne ihn auf eine Spannungsschätzung zurück.&lt;/p>
+&lt;p>Ein fehlender Akkupack wird als &lt;code>NO_BATTERY&lt;/code> gemeldet statt als Ladezustand, der jede Sekunde umschlug: keine Ladeansagen ohne Pack, und das Sabo-Hauptdisplay zeigt nicht mehr die Spannung der Stützkondensatoren an.&lt;/p>
+&lt;h3 id="sound">Sound&lt;/h3>
+&lt;ul>
+&lt;li>&lt;strong>Gesamtlautstärke im Low Level&lt;/strong> – die Firmware besitzt die Gesamtlautstärke (am Mäher gespeichert, funktioniert ohne ROS). Das Sabo-Display zeigt beim Ändern einen Toast, die Lautstärketasten des Panels stellen in 5-%-Schritten.&lt;/li>
+&lt;li>&lt;strong>Mehr Sprachen&lt;/strong> – Sound-Definitionen für Dänisch, Norwegisch, Tschechisch, Litauisch, Spanisch, Italienisch und Finnisch.&lt;/li>
+&lt;li>&lt;strong>Ladestation&lt;/strong> – „Ladestation erreicht&amp;quot; hängt jetzt am Dockkontakt, ein Nachladen in der Station wiederholt die Ansage also nicht mehr. Der volle Akku wird am Ende des Ladevorgangs weiterhin angesagt.&lt;/li>
+&lt;/ul>
+&lt;h3 id="yardforce-plattformerkennung">YardForce-Plattformerkennung&lt;/h3>
+&lt;p>Die Firmware erkennt ihre Variante beim Booten: Sabo und xBot über das Trägerplatine-EEPROM, YardForce V4 über die YFR4-Statusframes am UART des Mähwerk-ESC (Stille bedeutet die VESC-Variante). Das behebt ein &lt;code>YardForce&lt;/code>-Board, das mit dem falschen Mähwerk-Treiber bootete und in &lt;code>SERVICE_NOT_READY&lt;/code> hängen blieb. Die Variante kommt über den neuen &lt;code>GetRobotVariant&lt;/code>-RPC und wird von ROS einmal pro Verbindung geloggt (&lt;code>Low level robot variant: YardForce-V4&lt;/code>).&lt;/p>
+&lt;p>Ab Trägerplatine v1.2.1 kommt die ADC-Skalierung aus der Hardware-Version, und der Software-EMA-Filter ist aus – der RC-Filter der Platine macht ihn überflüssig.&lt;/p>
+&lt;h3 id="takt">520 MHz für sicheren ECC-RAM&lt;/h3>
+&lt;p>Der Taktbaum des STM32H723 läuft jetzt mit 520 MHz (HCLK 260 MHz, PCLK 130 MHz) statt 550 MHz. Der niedrigere Takt gibt dem ECC-gesicherten RAM die Reserven, die er für einen sicheren Betrieb braucht. I2C-Timing und die PWM-Frequenz des Mähwerks wurden auf den neuen Taktbaum angepasst.&lt;/p>
+&lt;h3 id="korrekturen">Korrekturen &amp;amp; Interna&lt;/h3>
+&lt;ul>
+&lt;li>&lt;strong>ESC-Diagnose&lt;/strong> – ein nicht antwortender Mähwerk- oder Fahrantriebs-ESC wird jetzt (gedrosselt) geloggt, statt nur als hängender Not-Aus aufzufallen. Die ESC-Statuswerte sind auf beiden Seiten typisierte Enums.&lt;/li>
+&lt;li>&lt;strong>Entfernt&lt;/strong> – das zurückgezogene unsichere Bootloader-Image ist aus dem Baum verschwunden, ein Build erzeugt also kein altes Kombi-Image mehr.&lt;/li>
+&lt;/ul>
+&lt;p>&lt;strong>Änderungslisten:&lt;/strong> &lt;a href="https://github.com/ClemensElflein/open_mower_ros/compare/v1.5.0...v1.6.0" target="_blank" rel="noopener">ROS v1.5.0 → v1.6.0&lt;/a>
+· &lt;a href="https://github.com/xtech/fw-openmower-v2/compare/v1.5.0...v1.6.0" target="_blank" rel="noopener">Firmware v1.5.0 → v1.6.0&lt;/a>
+&lt;/p></description></item><item><title>Updates: OpenMower ROS v1.2.0</title><link>https://openmower.de/latest/de/updates/ros-v1-2-0/</link><pubDate>Wed, 13 May 2026 00:00:00 +0000</pubDate><guid>https://openmower.de/latest/de/updates/ros-v1-2-0/</guid><description>
 &lt;p>&lt;a href="https://github.com/ClemensElflein/open_mower_ros/releases/tag/v1.2.0" target="_blank" rel="noopener">v1.2.0&lt;/a>
 bringt individuelle Einstellungen je Mähfläche, mehrere Verbesserungen für v2-Hardware und Korrekturen für einen zuverlässigeren Betrieb.&lt;/p>
 &lt;h3 id="einstellungen-pro-mähfläche-überschreiben">Eigene Einstellungen für einzelne Mähflächen&lt;/h3>
