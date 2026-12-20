@@ -1,4 +1,125 @@
-<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom"><channel><title>OpenMower — Open Source RTK GPS Robotic Mower – Updates</title><link>https://openmower.de/latest/updates/</link><description>Recent content in Updates on OpenMower — Open Source RTK GPS Robotic Mower</description><generator>Hugo -- gohugo.io</generator><language>en</language><atom:link href="https://openmower.de/latest/updates/index.xml" rel="self" type="application/rss+xml"/><item><title>OpenMower v1.6.0</title><link>https://openmower.de/latest/updates/openmower-v1-6-0/</link><pubDate>Mon, 14 Dec 2026 00:00:00 +0000</pubDate><guid>https://openmower.de/latest/updates/openmower-v1-6-0/</guid><description>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom"><channel><title>OpenMower — Open Source RTK GPS Robotic Mower – Updates</title><link>https://openmower.de/latest/updates/</link><description>Recent content in Updates on OpenMower — Open Source RTK GPS Robotic Mower</description><generator>Hugo -- gohugo.io</generator><language>en</language><atom:link href="https://openmower.de/latest/updates/index.xml" rel="self" type="application/rss+xml"/><item><title>OpenMower 2026: the big year-end review</title><link>https://openmower.de/latest/updates/openmower-2026-review/</link><pubDate>Sat, 19 Dec 2026 00:00:00 +0000</pubDate><guid>https://openmower.de/latest/updates/openmower-2026-review/</guid><description>
+&lt;p>“Silent night, holy night” is just around the corner, and the quietest place all year was this Announcements channel, of all places. Before 2027 catches up with us and the next mowing season rolls right over us, now’s a good time for a quick look back. Because 2026 was anything but quiet. Things moved along in just about every corner of OpenMower, from motor control all the way to the app.&lt;/p>
+&lt;p>&lt;strong>At a glance:&lt;/strong>&lt;/p>
+&lt;ul>
+&lt;li>🛠️ &lt;strong>Hardware&lt;/strong>: xESC2-Lite, xESC2-mini 2.0 in “Standard” and “Power”, the YardForce 1.2.x board and a Universal board whose modules are now available separately&lt;/li>
+&lt;li>🧠 &lt;strong>Firmware &amp;amp; ROS&lt;/strong>: sound is back, OEM CoverUIs without reflashing, new planning features, plenty going on under the hood&lt;/li>
+&lt;li>📱 &lt;strong>Apps&lt;/strong>: a new official app and MowBite from the community&lt;/li>
+&lt;li>✅ &lt;strong>Compatibility&lt;/strong>: your v1 hardware is still in the game&lt;/li>
+&lt;/ul>
+&lt;p>To answer the first question everyone asks whenever something new comes along, yes, the old v1 hardware is still compatible. None of this requires a new board.&lt;/p>
+&lt;p>And since this was the only place where nothing got posted in 2026, let’s catch up one thing at a time.&lt;/p>
+&lt;h3 id="hardware">Hardware&lt;/h3>
+&lt;p>&lt;strong>xESC2-Lite&lt;/strong> is the new, cheaper ESC for the &lt;strong>drive motors&lt;/strong>. It does exactly what the drive system needs and, like the other xESCs, runs the VESC-based firmware that uses OTP to tell which variant it’s running on. → &lt;a href="https://github.com/ClemensElflein/xESC-lite/releases/tag/v1.0.1" target="_blank" rel="noopener">v1.0.1&lt;/a>
+&lt;/p>
+&lt;p>&lt;strong>xESC2-mini 2.0: Standard and Power&lt;/strong>&lt;/p>
+&lt;p>Two changes set 2.0 apart:&lt;/p>
+&lt;ul>
+&lt;li>A &lt;strong>dedicated DC/DC converter&lt;/strong> now supplies the driver voltage from outside the driver IC.&lt;/li>
+&lt;li>&lt;strong>OTP branding&lt;/strong> lets a single firmware image detect the board variant at startup.&lt;/li>
+&lt;/ul>
+&lt;p>It comes in two variants. &lt;strong>Standard&lt;/strong> matches the previous xESC2, and &lt;strong>Power&lt;/strong> is for the SABO with its big, heavy blade (larger FETs, lower-value phase shunts). Plus USB-C. → &lt;a href="https://github.com/ClemensElflein/xESC/releases/tag/v2.0.5" target="_blank" rel="noopener">v2.0.5&lt;/a>
+&lt;/p>
+&lt;p>The &lt;strong>YardForce carrier board 1.2.x&lt;/strong> got a few finishing touches on the connectors (robot adapter and OEM plugs), plus 5V-tolerant OEM buttons. Along the way, we ended up with &lt;strong>6 Hall inputs instead of 4&lt;/strong> for the emergency stop and the like. Plus a few small fixes to the MMCX hole, VBATT/VCHARGE ADC filters and silkscreen. → &lt;a href="https://github.com/xtech/hw-openmower-yardforce/releases/tag/v1.2.1" target="_blank" rel="noopener">v1.2.1&lt;/a>
+&lt;/p>
+&lt;p>The &lt;strong>&lt;a href="https://github.com/xtech/hw-openmower-sabo" target="_blank" rel="noopener">SABO MOWiT 500F and John Deere Tango E5&lt;/a>
+&lt;/strong> now talk to the battery management system and adjust power on the fly. Carrier v0.6 adds protection against backflow from the motors.&lt;/p>
+&lt;p>&lt;strong>Universal board: now modular&lt;/strong>&lt;/p>
+&lt;p>You could already take the big &lt;a href="https://github.com/xtech/hw-openmower-universal" target="_blank" rel="noopener">Universal board&lt;/a>
+apart. But that didn’t go smoothly for everyone, and a few people wanted to replace just one module now and then. So the Universal modules now come as separate boards you can put wherever you’ve got room in the mower:&lt;/p>
+&lt;ul>
+&lt;li>&lt;strong>&lt;a href="https://github.com/xtech/hw-module-logic" target="_blank" rel="noopener">hw-module-logic&lt;/a>
+&lt;/strong>: xCore slot, 7–32 V, GPS, 2× USB, 2× Gigabit Ethernet, 5× UART, I2C for the charger module, rain sensor, 4× Hall&lt;/li>
+&lt;li>&lt;strong>&lt;a href="https://github.com/xtech/hw-module-xesc" target="_blank" rel="noopener">hw-module-xesc&lt;/a>
+&lt;/strong>: carrier for the xESC2-lite/mini, screw terminals, TVS protection. Fit more than one and you could even run a mower with 3+ motors, at least in theory&lt;/li>
+&lt;li>&lt;strong>&lt;a href="https://github.com/xtech/hw-charger" target="_blank" rel="noopener">hw-charger&lt;/a>
+&lt;/strong>: the charger module&lt;/li>
+&lt;li>&lt;strong>&lt;a href="https://github.com/xtech/hw-module-gps" target="_blank" rel="noopener">hw-module-gps&lt;/a>
+&lt;/strong>: the carrier for the GPS receiver&lt;/li>
+&lt;/ul>
+&lt;p>&lt;strong>Husqvarna 310 MKII: a board from the community&lt;/strong>&lt;/p>
+&lt;p>&lt;a href="https://github.com/ELuigi" target="_blank" rel="noopener">@ELuigi&lt;/a>
+built his own carrier board for his 310 MKII. The robot profile (&lt;code>hw-openmower-310mk2&lt;/code>) is now part of the firmware. You can get the board itself from him.&lt;/p>
+&lt;h3 id="firmware-ros">Firmware &amp;amp; ROS&lt;/h3>
+&lt;p>Seven ROS releases and a good dozen firmware releases later, we’re at &lt;strong>ROS v1.6.0&lt;/strong> and &lt;strong>Firmware v1.6.1&lt;/strong> (the minor versions go together). The highlights:&lt;/p>
+&lt;ul>
+&lt;li>🎛️ To support &lt;strong>OEM CoverUIs&lt;/strong>, the CoverUI driver now also speaks the original YardForce mainboard protocol. Stock panels from the most common models (Classic 500/500B, SA models, NX80i) work &lt;strong>without reflashing&lt;/strong>. The driver detects the panel family and model at runtime, alongside the MOD variants.&lt;/li>
+&lt;li>🗺️ &lt;strong>Map &amp;amp; planning&lt;/strong>: separate settings for each mowing area (passes, overlap, offset, angle). A new &lt;code>mowing.plan&lt;/code> RPC returns the coverage plan for an area, and external planners can take it from there. That’s what MowBite’s planner builds on.
+You can also skip an area without deleting it, or let the mower cross a path with the blade off.&lt;/li>
+&lt;li>🔊 &lt;strong>Sound is back&lt;/strong>. The new sound system in the low-level firmware supports custom voice prompts, plus TTS and language packs for &lt;strong>11 languages&lt;/strong> (FR, NL, PL, SV, DA, NO, CS, LT, ES, IT, FI). The master volume now lives in the firmware, right on the mower.&lt;/li>
+&lt;li>💻 &lt;strong>OpenMowerOS&lt;/strong> v2.1 (July/August) brought support for new mower models along with a few small improvements.&lt;/li>
+&lt;li>🔧 &lt;strong>Under the hood&lt;/strong>: position and events via MQTT, &lt;code>logs.recent&lt;/code> for diagnostics, much more robust RPC handling (large payloads and bad input no longer take down nodes), a single firmware binary that detects the platform at runtime, new robot profiles and support for the Universal board.&lt;/li>
+&lt;li>🖥️ You can now run the &lt;strong>simulator&lt;/strong> on your PC with &lt;a href="https://openmower.de/latest/latest/docs/knowledge-base/advanced/run-simulation/">Docker Compose&lt;/a>
+. The Buildroot image for CM4 and CM5 and the ROS 2 port are still in development.&lt;/li>
+&lt;li>&lt;strong>&lt;a href="https://openmower.de/latest/latest/">OpenMower.de&lt;/a>
+&lt;/strong> has a new look, offline search, German translations and a &lt;a href="https://openmower.de/latest/latest/docs/knowledge-base/operation/coverui/">guide to the CoverUI buttons and LEDs&lt;/a>
+.&lt;/li>
+&lt;/ul>
+&lt;h3 id="apps">Apps&lt;/h3>
+&lt;ul>
+&lt;li>📱 &lt;strong>OpenMower-App&lt;/strong> (&lt;a href="https://github.com/xtech/openmower-app" target="_blank" rel="noopener">xtech/openmower-app&lt;/a>
+) by &lt;a href="https://github.com/rovo89" target="_blank" rel="noopener">@rovo89&lt;/a>
+launched in March as the new official app, starting with a map editor. The new RPCs, log access and metadata service we added for the app are still part of the core system today.
+Since then we’ve added track and event history, per-area settings and simulator controls.&lt;/li>
+&lt;li>🚀 &lt;strong>MowBite&lt;/strong> (&lt;a href="https://github.com/mkaaaaaay/mowbite" target="_blank" rel="noopener">mkaaaaaay/mowbite&lt;/a>
++ &lt;a href="https://github.com/mkaaaaaay/mowbite-planner" target="_blank" rel="noopener">mowbite-planner&lt;/a>
+) by &lt;a href="https://github.com/mkaaaaaay" target="_blank" rel="noopener">@mkaaaaaay&lt;/a>
+is a community app we’d love to bring into the project as an official alternative. The features, ease of use and look all deserve high praise. 2027 will tell us how and if MowBite can officially join the project.
+MowBite can schedule runs around the weather. Its planner takes the mower’s dimensions into account when planning turns.&lt;/li>
+&lt;/ul>
+&lt;h3 id="kompatibel">And most importantly, v1 is still in the game&lt;/h3>
+&lt;p>All of this is &lt;strong>additive&lt;/strong>. Your v1 hardware keeps working, no new board needed, no forced switch. The v2 hardware and the new modules are there for anyone who wants more.&lt;/p>
+&lt;h3 id="mitgewirkt">Contributors&lt;/h3>
+&lt;p>A year like this takes a team.&lt;/p>
+&lt;ul>
+&lt;li>&lt;a href="https://github.com/ClemensElflein" target="_blank" rel="noopener">Clemens Elflein&lt;/a>
+(Unified firmware, Buildroot, simulator, website)&lt;/li>
+&lt;li>&lt;a href="https://github.com/Apehaenger" target="_blank" rel="noopener">Jörg Ebeling&lt;/a>
+(Electronics, charging, sound, factory control panels)&lt;/li>
+&lt;li>&lt;a href="https://github.com/rovo89" target="_blank" rel="noopener">Robert Vollmer&lt;/a>
+(OpenMower App, map editor, MQTT)&lt;/li>
+&lt;li>&lt;a href="https://github.com/jrv" target="_blank" rel="noopener">Jaap Vermaas&lt;/a>
+(CoverUI driver for v2, per-area outlines)&lt;/li>
+&lt;li>&lt;a href="https://github.com/mkaaaaaay" target="_blank" rel="noopener">M’Kay&lt;/a>
+(MowBite, external planners, route previews, log access)&lt;/li>
+&lt;li>&lt;a href="https://github.com/ELuigi" target="_blank" rel="noopener">ELuigi&lt;/a>
+(Husqvarna 310 MKII profile, charger settings)&lt;/li>
+&lt;li>&lt;a href="https://github.com/rpeltola" target="_blank" rel="noopener">Reko Peltola&lt;/a>
+(Area settings in the app, blade direction and RPM)&lt;/li>
+&lt;li>&lt;a href="https://github.com/olliewalsh" target="_blank" rel="noopener">Ollie Walsh&lt;/a>
+(NTRIP client, obstacle handling, simulation)&lt;/li>
+&lt;li>&lt;a href="https://github.com/jeremysalwen" target="_blank" rel="noopener">Jeremy Salwen&lt;/a>
+(Recovery paths, steering patch integration)&lt;/li>
+&lt;li>&lt;a href="https://github.com/oe7set" target="_blank" rel="noopener">Erwin Spitaler&lt;/a>
+(Firmware guide, CLI updates, GPS forwarding)&lt;/li>
+&lt;li>&lt;a href="https://github.com/mascheck55" target="_blank" rel="noopener">mascheck55&lt;/a>
+(By-Nav M10 and M20 setup guide)&lt;/li>
+&lt;/ul>
+&lt;p>Thanks to everyone in the community for all the small contributions, issue reports and beta testing!&lt;/p>
+&lt;h3 id="links">Links &amp;amp; changelogs&lt;/h3>
+&lt;ul>
+&lt;li>ROS: &lt;a href="https://github.com/ClemensElflein/open_mower_ros/compare/v1.1.1...v1.6.0" target="_blank" rel="noopener">v1.1.1 → v1.6.0&lt;/a>
+&lt;/li>
+&lt;li>Firmware: &lt;a href="https://github.com/xtech/fw-openmower-v2/compare/v1.0.0...v1.6.1" target="_blank" rel="noopener">v1.0.0 → v1.6.1&lt;/a>
+&lt;/li>
+&lt;li>xESC firmware: &lt;a href="https://github.com/ClemensElflein/xesc_firmware/releases/tag/v6.06-otp" target="_blank" rel="noopener">v6.06-otp&lt;/a>
+&lt;/li>
+&lt;li>Hardware: &lt;a href="https://github.com/ClemensElflein/xESC-lite" target="_blank" rel="noopener">xESC-lite&lt;/a>
+· &lt;a href="https://github.com/ClemensElflein/xESC" target="_blank" rel="noopener">xESC&lt;/a>
+· &lt;a href="https://github.com/xtech/hw-openmower-yardforce" target="_blank" rel="noopener">YardForce&lt;/a>
+· &lt;a href="https://github.com/xtech/hw-module-logic" target="_blank" rel="noopener">hw-module-logic&lt;/a>
+· &lt;a href="https://github.com/xtech/hw-module-xesc" target="_blank" rel="noopener">hw-module-xesc&lt;/a>
+· &lt;a href="https://github.com/xtech/hw-charger" target="_blank" rel="noopener">hw-charger&lt;/a>
+&lt;/li>
+&lt;li>Software: &lt;a href="https://github.com/ClemensElflein/OpenMowerOS/releases/tag/v2.1.1" target="_blank" rel="noopener">OpenMowerOS v2.1.1&lt;/a>
+· &lt;a href="https://github.com/Apehaenger/openmower-cli/releases/tag/v1.0.3" target="_blank" rel="noopener">openmower-cli v1.0.3&lt;/a>
+· &lt;a href="https://github.com/xtech/xbot_framework/releases/tag/v1.2.0" target="_blank" rel="noopener">xbot_framework v1.2.0&lt;/a>
+&lt;/li>
+&lt;li>Apps: &lt;a href="https://github.com/xtech/openmower-app" target="_blank" rel="noopener">OpenMower-App&lt;/a>
+· &lt;a href="https://github.com/mkaaaaaay/mowbite" target="_blank" rel="noopener">MowBite&lt;/a>
+· &lt;a href="https://github.com/mkaaaaaay/mowbite-planner" target="_blank" rel="noopener">MowBite-Planner&lt;/a>
+&lt;/li>
+&lt;/ul></description></item><item><title>OpenMower v1.6.0</title><link>https://openmower.de/latest/updates/openmower-v1-6-0/</link><pubDate>Mon, 14 Dec 2026 00:00:00 +0000</pubDate><guid>https://openmower.de/latest/updates/openmower-v1-6-0/</guid><description>
 &lt;p>&lt;a href="https://github.com/ClemensElflein/open_mower_ros/releases/tag/v1.6.0" target="_blank" rel="noopener">ROS v1.6.0&lt;/a>
 and &lt;a href="https://github.com/xtech/fw-openmower-v2/releases/tag/v1.6.0" target="_blank" rel="noopener">firmware v1.6.0&lt;/a>
 are out. The minor versions of firmware and ROS belong together: firmware v1.6.x is meant for ROS v1.6.x, so update both.&lt;/p>
