@@ -58,8 +58,8 @@ Seven ROS releases and a good dozen firmware releases later, we’re at **ROS v1
 - 🔊 **Sound is back**. The new sound system in the low-level firmware supports custom voice prompts, plus TTS and language packs for **11 languages** (FR, NL, PL, SV, DA, NO, CS, LT, ES, IT, FI). The master volume now lives in the firmware, right on the mower.
 - 💻 **OpenMowerOS** v2.1 (July/August) brought support for new mower models along with a few small improvements.
 - 🔧 **Under the hood**: position and events via MQTT, `logs.recent` for diagnostics, much more robust RPC handling (large payloads and bad input no longer take down nodes), a single firmware binary that detects the platform at runtime, new robot profiles and support for the Universal board.
-- 🖥️ You can now run the **simulator** on your PC with [Docker Compose](https://openmower.de/latest/docs/knowledge-base/advanced/run-simulation/). The Buildroot image for CM4 and CM5 and the ROS 2 port are still in development.
-- **[OpenMower.de](https://openmower.de/latest/)** has a new look, offline search, German translations and a [guide to the CoverUI buttons and LEDs](https://openmower.de/latest/docs/knowledge-base/operation/coverui/).
+- 🖥️ You can now run the **simulator** on your PC with [Docker Compose]({{< relref "/docs/Knowledge-Base/advanced/run-simulation" >}}). The Buildroot image for CM4 and CM5 and the ROS 2 port are still in development.
+- **[OpenMower.de]({{< relref "/" >}})** has a new look, offline search, German translations and a [guide to the CoverUI buttons and LEDs]({{< relref "/docs/Knowledge-Base/operation/coverui" >}}).
 
 ### Apps {#apps}
 

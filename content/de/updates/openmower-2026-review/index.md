@@ -58,8 +58,8 @@ Sieben ROS- und ein gutes Dutzend Firmware-Stände später stehen wir bei **ROS 
 - 🔊 **Sound ist zurück**. Das neue Sound-System im Low Level bietet eigene Ansage-Varianten sowie TTS- und Sprachpakete für **11 Sprachen** (FR, NL, PL, SV, DA, NO, CS, LT, ES, IT, FI). Die Gesamtlautstärke liegt jetzt in der Firmware, also am Mäher.
 - 💻 **OpenMowerOS** v2.1 (Juli/August) brachte neue Mäher-Modelle und Detailverbesserungen.
 - 🔧 **Unter der Haube**: Position und Events per MQTT, `logs.recent` für die Diagnose, deutlich härtere RPC-Verarbeitung (große Payloads, kaputte Eingaben legen keine Nodes mehr lahm), eine einzige Firmware-Binärdatei mit Plattformerkennung zur Laufzeit, neue Robot-Profile und Unterstützung für das Universal-Board.
-- 🖥️ Den **Simulator** kannst du jetzt per [Docker Compose](https://openmower.de/latest/de/docs/knowledge-base/advanced/run-simulation/) am Rechner starten. Das Buildroot-Image für CM4 und CM5 und die Portierung auf ROS 2 sind noch in Arbeit.
-- **[OpenMower.de](https://openmower.de/latest/de/)** hat einen neuen Look, Offline-Suche, deutsche Übersetzungen und eine [Übersicht über die Tasten und LEDs der CoverUIs](https://openmower.de/latest/de/docs/knowledge-base/operation/coverui/).
+- 🖥️ Den **Simulator** kannst du jetzt per [Docker Compose]({{< relref "/docs/Knowledge-Base/advanced/run-simulation" >}}) am Rechner starten. Das Buildroot-Image für CM4 und CM5 und die Portierung auf ROS 2 sind noch in Arbeit.
+- **[OpenMower.de]({{< relref "/" >}})** hat einen neuen Look, Offline-Suche, deutsche Übersetzungen und eine [Übersicht über die Tasten und LEDs der CoverUIs]({{< relref "/docs/Knowledge-Base/operation/coverui" >}}).
 
 ### Apps {#apps}
 
